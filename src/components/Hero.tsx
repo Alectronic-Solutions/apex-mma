@@ -130,8 +130,8 @@ export default function Hero() {
           />
         ))}
         {/* Dark overlay — constant, heavy throughout to keep text legible during crossfades */}
-        <div className="absolute inset-0 bg-background/75" />
-        <div className="absolute inset-0 bg-linear-to-b from-background/55 via-background/65 to-background" />
+        <div className="absolute inset-0 z-20 bg-[#09090B]/60" />
+        <div className="absolute inset-0 z-20 bg-linear-to-b from-[#09090B]/40 via-[#09090B]/50 to-[#09090B]/85" />
       </div>
 
       {/* Content */}
