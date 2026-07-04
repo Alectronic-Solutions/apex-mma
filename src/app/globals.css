@@ -66,3 +66,27 @@ html {
     will-change: auto;
   }
 }
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #EF4444 #09090B;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090B;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #EF4444;
+  border: 2px solid #09090B;
+  border-radius: 1px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #FF6B6B;
+}
