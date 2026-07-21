@@ -29,6 +29,11 @@ body {
   color: #FAFAFA;
 }
 
+:focus-visible {
+  outline: 2px solid #EF4444;
+  outline-offset: 2px;
+}
+
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
@@ -54,6 +59,25 @@ html {
     animation: none;
     opacity: 1;
     letter-spacing: -0.04em;
+  }
+}
+
+.reveal-item {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+[data-reveal-visible="true"] .reveal-item {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 

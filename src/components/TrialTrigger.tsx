@@ -1,7 +1,9 @@
 'use client';
 
-import { useState } from 'react';
-import FreeTrialModal from './FreeTrialModal';
+import { useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
+
+const FreeTrialModal = dynamic(() => import('./FreeTrialModal'));
 
 interface TrialTriggerProps {
   variant: 'nav' | 'hero' | 'inline' | 'banner';
@@ -17,16 +19,23 @@ const variantClasses: Record<TrialTriggerProps['variant'], string> = {
 
 export default function TrialTrigger({ variant, label = 'CLAIM FREE TRIAL' }: TrialTriggerProps) {
   const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
+  const handleClose = () => {
+    setOpen(false);
+    triggerRef.current?.focus();
+  };
 
   return (
     <>
       <button
+        ref={triggerRef}
         onClick={() => setOpen(true)}
         className={variantClasses[variant]}
       >
         {label}
       </button>
-      {open && <FreeTrialModal onClose={() => setOpen(false)} />}
+      {open && <FreeTrialModal onClose={handleClose} />}
     </>
   );
 }

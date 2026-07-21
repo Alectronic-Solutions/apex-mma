@@ -81,6 +81,12 @@ export interface OpeningHours {
   hours: string;
 }
 
+export interface OnboardingStep {
+  number: string;
+  title: string;
+  body: string;
+}
+
 export interface GymLocation {
   street: string;
   city: string;
@@ -326,6 +332,29 @@ export const faq: FAQItem[] = [
     id: 'results',
     question: 'How long before I can defend myself?',
     answer: 'Six consistent months of BJJ Fundamentals gives most students working knowledge of escapes, positional control, and basic submissions. Muay Thai students develop functional striking within three to four months. Results track attendance.',
+  },
+];
+
+export const onboardingSteps: OnboardingStep[] = [
+  {
+    number: '01',
+    title: 'Show Up',
+    body: 'Wear shorts and a t-shirt. No gi, no gloves, no gear. Arrive ten minutes before class starts so your coach can meet you.',
+  },
+  {
+    number: '02',
+    title: 'Coach Orientation',
+    body: 'Your coach takes ten minutes before class to walk you through the structure, the mat etiquette, and what the session looks like. One-on-one, no audience.',
+  },
+  {
+    number: '03',
+    title: 'Drill, Not Spar',
+    body: 'Every Fundamentals class is technique at controlled pace. You drill movements with a partner. There is no live sparring in your first session, or until your coach clears you.',
+  },
+  {
+    number: '04',
+    title: 'Ask Anything',
+    body: 'After class, your coach stays for fifteen minutes. Bring your questions: belt levels, hygiene policy, membership, technique.',
   },
 ];
 

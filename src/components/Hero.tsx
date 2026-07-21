@@ -117,7 +117,7 @@ export default function Hero() {
             src={src}
             muted
             playsInline
-            preload="auto"
+            preload={i === 0 ? 'auto' : 'none'}
             aria-hidden="true"
             style={{
               transitionDuration: `${CROSSFADE_DURATION_MS}ms`,

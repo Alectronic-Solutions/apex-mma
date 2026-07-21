@@ -1,7 +1,6 @@
-'use client';
-
 import Link from 'next/link';
 import ApexLogo from './ApexLogo';
+import BackToTopButton from './BackToTopButton';
 
 const trainLinks = [
   { label: 'Brazilian Jiu-Jitsu', href: '#schedule' },
@@ -146,13 +145,7 @@ export default function Footer() {
               <Link href="/terms" className="font-mono text-xs text-muted hover:text-white transition-colors duration-200">
                 Terms of Use
               </Link>
-              <button
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className="font-mono text-xs text-muted hover:text-white transition-colors duration-200 cursor-pointer ml-2"
-                aria-label="Back to top"
-              >
-                ↑ Back to Top
-              </button>
+              <BackToTopButton />
             </div>
           </div>
         </div>

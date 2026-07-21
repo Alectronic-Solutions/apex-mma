@@ -5,6 +5,19 @@ import Footer from '@/components/Footer';
 export const metadata: Metadata = {
   title: 'Terms of Use | Apex MMA',
   description: 'Terms of Use for Apex MMA, located in Riverside, CA.',
+  alternates: {
+    canonical: '/terms/',
+  },
+  openGraph: {
+    title: 'Terms of Use | Apex MMA',
+    description: 'Terms of Use for Apex MMA, located in Riverside, CA.',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Terms of Use | Apex MMA',
+    description: 'Terms of Use for Apex MMA, located in Riverside, CA.',
+  },
 };
 
 const sections = [

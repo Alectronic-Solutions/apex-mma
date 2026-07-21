@@ -1,59 +1,40 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { onboardingSteps, type OnboardingStep } from '@/data/gym';
 
-const steps = [
-  {
-    number: '01',
-    title: 'Show Up',
-    body: 'Wear shorts and a t-shirt. No gi, no gloves, no gear. Arrive ten minutes before class starts so your coach can meet you.',
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter">
-        <rect x="3" y="2" width="13" height="20" />
-        <line x1="16" y1="12" x2="21" y2="12" />
-        <polyline points="19 10 21 12 19 14" />
-      </svg>
-    ),
-  },
-  {
-    number: '02',
-    title: 'Coach Orientation',
-    body: 'Your coach takes ten minutes before class to walk you through the structure, the mat etiquette, and what the session looks like. One-on-one, no audience.',
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter">
-        <circle cx="12" cy="7" r="4" />
-        <path d="M4 21v-2a8 8 0 0116 0v2" />
-      </svg>
-    ),
-  },
-  {
-    number: '03',
-    title: 'Drill, Not Spar',
-    body: 'Every Fundamentals class is technique at controlled pace. You drill movements with a partner. There is no live sparring in your first session, or until your coach clears you.',
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter">
-        <circle cx="12" cy="12" r="9" />
-        <circle cx="12" cy="12" r="4" />
-        <line x1="12" y1="3" x2="12" y2="8" />
-        <line x1="12" y1="16" x2="12" y2="21" />
-        <line x1="3" y1="12" x2="8" y2="12" />
-        <line x1="16" y1="12" x2="21" y2="12" />
-      </svg>
-    ),
-  },
-  {
-    number: '04',
-    title: 'Ask Anything',
-    body: 'After class, your coach stays for fifteen minutes. Bring your questions: belt levels, hygiene policy, membership, technique.',
-    icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter">
-        <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
-      </svg>
-    ),
-  },
-];
+const stepIcons: Record<string, React.ReactNode> = {
+  '01': (
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter">
+      <rect x="3" y="2" width="13" height="20" />
+      <line x1="16" y1="12" x2="21" y2="12" />
+      <polyline points="19 10 21 12 19 14" />
+    </svg>
+  ),
+  '02': (
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter">
+      <circle cx="12" cy="7" r="4" />
+      <path d="M4 21v-2a8 8 0 0116 0v2" />
+    </svg>
+  ),
+  '03': (
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter">
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="4" />
+      <line x1="12" y1="3" x2="12" y2="8" />
+      <line x1="12" y1="16" x2="12" y2="21" />
+      <line x1="3" y1="12" x2="8" y2="12" />
+      <line x1="16" y1="12" x2="21" y2="12" />
+    </svg>
+  ),
+  '04': (
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter">
+      <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+    </svg>
+  ),
+};
 
-type Step = (typeof steps)[number];
+type Step = OnboardingStep;
 
 function StepRow({
   step,
@@ -100,7 +81,7 @@ function StepRow({
             Step {step.number}
           </span>
           <span className="text-[#3F3F46] group-hover:text-accent transition-colors duration-300">
-            {step.icon}
+            {stepIcons[step.number]}
           </span>
         </div>
 
@@ -170,12 +151,12 @@ export default function BeginnerOnboarding() {
 
         {/* Timeline */}
         <div ref={ref} className="flex flex-col gap-0">
-          {steps.map((step, index) => (
+          {onboardingSteps.map((step, index) => (
             <StepRow
               key={step.number}
               step={step}
               index={index}
-              isLast={index === steps.length - 1}
+              isLast={index === onboardingSteps.length - 1}
               visible={visible}
             />
           ))}

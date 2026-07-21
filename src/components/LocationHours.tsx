@@ -1,29 +1,19 @@
-'use client';
-
 import type { GymLocation } from '@/data/gym';
-import { useScrollReveal } from '@/hooks/useScrollReveal';
+import ScrollReveal from './ScrollReveal';
 
 interface LocationHoursProps {
   location: GymLocation;
 }
 
-const reveal = (visible: boolean, delay: number) => ({
-  opacity: visible ? 1 : 0,
-  transform: visible ? 'none' : 'translateY(24px)',
-  transition: `opacity 0.55s ease ${delay}ms, transform 0.55s ease ${delay}ms`,
-});
-
 export default function LocationHours({ location }: LocationHoursProps) {
-  const { ref, visible } = useScrollReveal();
-
   const mapsUrl = `https://maps.google.com?q=${encodeURIComponent(
     `${location.street}, ${location.city}, ${location.state} ${location.postalCode}`
   )}`;
 
   return (
-    <div ref={ref} className="py-24 px-6 md:px-12 lg:px-24">
+    <ScrollReveal className="py-24 px-6 md:px-12 lg:px-24">
       <div className="max-w-screen-2xl mx-auto">
-        <div style={reveal(visible, 0)}>
+        <div className="reveal-item">
           <p className="font-mono text-xs text-muted uppercase tracking-widest mb-2">Find Us</p>
           <h2 className="font-display font-black uppercase text-white mb-12"
             style={{ fontSize: 'clamp(2rem, 6vw, 4rem)' }}
@@ -33,7 +23,7 @@ export default function LocationHours({ location }: LocationHoursProps) {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-border">
-          <div className="bg-surface p-8" style={reveal(visible, 0)}>
+          <div className="reveal-item bg-surface p-8">
             <p className="font-mono text-sm text-foreground leading-relaxed">
               {location.street}<br />
               {location.city}, {location.state} {location.postalCode}
@@ -60,7 +50,7 @@ export default function LocationHours({ location }: LocationHoursProps) {
             </a>
           </div>
 
-          <div className="bg-surface p-8" style={reveal(visible, 120)}>
+          <div className="reveal-item bg-surface p-8" style={{ transitionDelay: '120ms' }}>
             <p className="font-mono text-xs text-muted uppercase tracking-widest mb-4">
               Opening Hours
             </p>
@@ -80,6 +70,6 @@ export default function LocationHours({ location }: LocationHoursProps) {
           </div>
         </div>
       </div>
-    </div>
+    </ScrollReveal>
   );
 }

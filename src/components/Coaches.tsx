@@ -1,7 +1,6 @@
-'use client';
-
+import Image from 'next/image';
 import type { Coach } from '@/data/gym';
-import { useScrollReveal } from '@/hooks/useScrollReveal';
+import ScrollReveal from './ScrollReveal';
 
 const COACH_PHOTOS: Record<string, string> = {
   'rafael-monteiro': 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=533&fit=crop&q=80&grayscale',
@@ -10,23 +9,15 @@ const COACH_PHOTOS: Record<string, string> = {
   'daria-volkov':    'https://images.unsplash.com/photo-1594381898411-846e7d193883?w=400&h=533&fit=crop&q=80&grayscale',
 };
 
-const reveal = (visible: boolean, delay: number) => ({
-  opacity: visible ? 1 : 0,
-  transform: visible ? 'none' : 'translateY(24px)',
-  transition: `opacity 0.55s ease ${delay}ms, transform 0.55s ease ${delay}ms`,
-});
-
 interface CoachesProps {
   coaches: Coach[];
 }
 
 export default function Coaches({ coaches }: CoachesProps) {
-  const { ref, visible } = useScrollReveal();
-
   return (
-    <div ref={ref} className="py-24 px-6 md:px-12 lg:px-24">
+    <ScrollReveal className="py-24 px-6 md:px-12 lg:px-24">
       <div className="max-w-screen-2xl mx-auto">
-        <div style={reveal(visible, 0)}>
+        <div className="reveal-item">
           <p className="font-mono text-xs text-muted uppercase tracking-widest mb-2">Coaches</p>
           <h2 className="font-display font-black uppercase text-white mb-12"
             style={{ fontSize: 'clamp(2rem, 6vw, 4rem)' }}
@@ -39,16 +30,16 @@ export default function Coaches({ coaches }: CoachesProps) {
           {coaches.map((coach, i) => (
             <div
               key={coach.id}
-              className="bg-surface flex flex-col"
-              style={reveal(visible, i * 100)}
+              className="reveal-item bg-surface flex flex-col"
+              style={{ transitionDelay: `${i * 100}ms` }}
             >
-              <div className="aspect-3/4 overflow-hidden">
-                <img
+              <div className="aspect-3/4 overflow-hidden relative">
+                <Image
                   src={COACH_PHOTOS[coach.id]}
-                  alt={coach.name}
-                  className="w-full h-full object-cover object-top grayscale"
-                  loading="lazy"
-                  decoding="async"
+                  alt={`${coach.name}, ${coach.role} at Apex MMA`}
+                  fill
+                  className="object-cover object-top grayscale"
+                  sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
                 />
               </div>
 
@@ -113,6 +104,6 @@ export default function Coaches({ coaches }: CoachesProps) {
           ))}
         </div>
       </div>
-    </div>
+    </ScrollReveal>
   );
 }

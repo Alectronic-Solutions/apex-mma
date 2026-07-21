@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Barlow_Condensed } from "next/font/google";
+import { coaches, faq, onboardingSteps } from "@/data/gym";
+import { SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -18,10 +20,14 @@ const barlowCondensed = Barlow_Condensed({
   weight: ["600", "700", "800", "900"],
 });
 
+const title = "Apex MMA | Professional Martial Arts — Riverside, CA";
+const description =
+  "BJJ, Muay Thai, Wrestling, and MMA Striking in Riverside, CA. Structured curriculum for all levels. No ego. Free trial class.";
+
 export const metadata: Metadata = {
-  title: "Apex MMA | Professional Martial Arts — Riverside, CA",
-  description:
-    "BJJ, Muay Thai, Wrestling, and MMA Striking in Riverside, CA. Structured curriculum for all levels. No ego. Free trial class.",
+  metadataBase: new URL(SITE_URL),
+  title,
+  description,
   keywords: [
     "martial arts Riverside",
     "BJJ Riverside",
@@ -30,10 +36,21 @@ export const metadata: Metadata = {
     "wrestling training",
     "beginner martial arts",
   ],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "Apex MMA",
+    title,
     description: "Professional martial arts training in Riverside, CA.",
+    url: SITE_URL,
+    siteName: "Apex MMA",
+    locale: "en_US",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: "Professional martial arts training in Riverside, CA.",
   },
 };
 
@@ -41,7 +58,9 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": ["ExerciseGym", "SportsActivityLocation"],
   name: "Apex MMA",
-  url: "https://apexmma.com",
+  url: SITE_URL,
+  image: `${SITE_URL}/opengraph-image`,
+  priceRange: "$0 - $199",
   telephone: "+19515550147",
   email: "info@apexmma.com",
   address: {
@@ -108,6 +127,53 @@ const jsonLd = {
   },
 };
 
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  })),
+};
+
+const coachesJsonLd = coaches.map((coach) => ({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: coach.name,
+  jobTitle: coach.role,
+  nationality: coach.nationality,
+  worksFor: {
+    "@type": "ExerciseGym",
+    name: "Apex MMA",
+    url: SITE_URL,
+  },
+  hasCredential: coach.credentials.map((credential) => ({
+    "@type": "EducationalOccupationalCredential",
+    name: credential,
+  })),
+  description: coach.bio,
+}));
+
+const howToJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "What to Expect on Your First Class at Apex MMA",
+  description:
+    "The four-step process new students go through on their first visit to Apex MMA.",
+  step: onboardingSteps.map((step) => ({
+    "@type": "HowToStep",
+    position: Number(step.number),
+    name: step.title,
+    text: step.body,
+  })),
+};
+
+const structuredData = [jsonLd, faqJsonLd, ...coachesJsonLd, howToJsonLd];
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -119,13 +185,28 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${barlowCondensed.variable} h-full antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        <link rel="preconnect" href="https://videos.pexels.com" />
+        <link rel="preconnect" href="https://images.unsplash.com" />
+        <link rel="dns-prefetch" href="https://videos.pexels.com" />
+        <link rel="dns-prefetch" href="https://images.unsplash.com" />
+      </head>
       <body className="min-h-full flex flex-col">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-200 focus:bg-accent focus:text-white focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:uppercase focus:tracking-widest"
+        >
+          Skip to main content
+        </a>
+        {structuredData.map((data, i) => (
+          <script
+            key={i}
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(data).replace(/</g, "\\u003c"),
+            }}
+          />
+        ))}
         {children}
       </body>
     </html>

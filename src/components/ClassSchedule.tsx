@@ -151,15 +151,15 @@ export default function ClassSchedule({ slots, coaches }: ClassScheduleProps) {
             </div>
 
             {totalPages > 1 && (
-              <div className="flex items-center justify-between mt-6 border-t border-border pt-6">
+              <div className="flex flex-wrap items-center justify-center gap-3 mt-6 border-t border-border pt-6 sm:justify-between">
                 <button
                   onClick={() => setPage((p) => Math.max(0, p - 1))}
                   disabled={clampedPage === 0}
-                  className="font-mono text-xs uppercase px-4 py-2 border border-border text-muted hover:text-white hover:border-white transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                  className="font-mono text-xs uppercase px-4 py-2 border border-border text-muted hover:text-white hover:border-white transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer order-1"
                 >
                   &larr; Previous
                 </button>
-                <div className="flex gap-1">
+                <div className="flex flex-wrap justify-center gap-1 order-3 sm:order-2">
                   {Array.from({ length: totalPages }, (_, i) => (
                     <button
                       key={i}
@@ -177,7 +177,7 @@ export default function ClassSchedule({ slots, coaches }: ClassScheduleProps) {
                 <button
                   onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
                   disabled={clampedPage === totalPages - 1}
-                  className="font-mono text-xs uppercase px-4 py-2 border border-border text-muted hover:text-white hover:border-white transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                  className="font-mono text-xs uppercase px-4 py-2 border border-border text-muted hover:text-white hover:border-white transition-colors disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer order-2 sm:order-3"
                 >
                   Next &rarr;
                 </button>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
+import Image from 'next/image';
 import type { Testimonial } from '@/data/gym';
 
 const AVATARS: Record<string, string> = {
@@ -17,6 +18,9 @@ interface TestimonialsProps {
 export default function Testimonials({ testimonials }: TestimonialsProps) {
   const [active, setActive] = useState(0);
   const [minH, setMinH] = useState<number | undefined>(undefined);
+  const [hoverPaused, setHoverPaused] = useState(false);
+  const [manualPaused, setManualPaused] = useState(false);
+  const isPaused = hoverPaused || manualPaused;
   const containerRef = useRef<HTMLDivElement>(null);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -26,6 +30,7 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
     const cards = containerRef.current.querySelectorAll<HTMLElement>('[data-card]');
     let max = 0;
     cards.forEach(c => { if (c.offsetHeight > max) max = c.offsetHeight; });
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- DOM measurement, not derivable at render time
     if (max > 0) setMinH(max);
   }, []);
 
@@ -37,12 +42,16 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
   }, [testimonials.length]);
 
   useEffect(() => {
+    if (isPaused) {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+      return;
+    }
     startInterval();
     return () => { if (intervalRef.current) clearInterval(intervalRef.current); };
-  }, [startInterval]);
+  }, [startInterval, isPaused]);
 
-  const pause = () => { if (intervalRef.current) clearInterval(intervalRef.current); };
-  const resume = () => startInterval();
+  const pauseOnHover = () => setHoverPaused(true);
+  const resumeFromHover = () => setHoverPaused(false);
 
   return (
     <div className="py-24 px-6 md:px-12 lg:px-24">
@@ -58,11 +67,19 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
         {/* Carousel */}
         <div
           ref={containerRef}
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Member testimonials"
           className="relative bg-border"
           style={{ minHeight: minH }}
-          onMouseEnter={pause}
-          onMouseLeave={resume}
+          onMouseEnter={pauseOnHover}
+          onMouseLeave={resumeFromHover}
+          onFocus={pauseOnHover}
+          onBlur={resumeFromHover}
         >
+          <span className="sr-only" aria-live="polite">
+            {`Showing testimonial ${active + 1} of ${testimonials.length}, from ${testimonials[active]?.name}`}
+          </span>
           {testimonials.map((t, i) => (
             <div
               key={t.id}
@@ -88,14 +105,12 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
               </p>
               <div className="border-t border-border mt-auto pt-6">
                 <div className="flex items-center gap-3">
-                  <img
+                  <Image
                     src={AVATARS[t.id]}
-                    alt={t.name}
+                    alt={`${t.name}, ${t.level} member`}
                     width={40}
                     height={40}
                     className="grayscale object-cover shrink-0"
-                    loading="lazy"
-                    decoding="async"
                   />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-baseline justify-between gap-2">
@@ -114,17 +129,27 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
           ))}
         </div>
 
-        {/* Dot indicators */}
-        <div className="flex gap-2 mt-6">
-          {testimonials.map((t, i) => (
-            <button
-              key={t.id}
-              onClick={() => setActive(i)}
-              aria-label={`Show testimonial from ${t.name}`}
-              className="w-2 h-2 transition-colors duration-300 cursor-pointer"
-              style={{ backgroundColor: i === active ? '#EF4444' : '#27272A' }}
-            />
-          ))}
+        {/* Dot indicators + pause/play control */}
+        <div className="flex items-center gap-4 mt-6">
+          <div className="flex gap-2">
+            {testimonials.map((t, i) => (
+              <button
+                key={t.id}
+                onClick={() => setActive(i)}
+                aria-label={`Show testimonial from ${t.name}`}
+                aria-current={i === active}
+                className="w-2 h-2 transition-colors duration-300 cursor-pointer"
+                style={{ backgroundColor: i === active ? '#EF4444' : '#27272A' }}
+              />
+            ))}
+          </div>
+          <button
+            onClick={() => setManualPaused((p) => !p)}
+            aria-label={manualPaused ? 'Play testimonial autoplay' : 'Pause testimonial autoplay'}
+            className="font-mono text-[10px] text-muted hover:text-white uppercase tracking-widest cursor-pointer"
+          >
+            {manualPaused ? '▶ Play' : '❚❚ Pause'}
+          </button>
         </div>
       </div>
     </div>

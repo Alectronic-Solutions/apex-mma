@@ -26,7 +26,7 @@ export default function Home() {
   return (
     <>
       <Navigation />
-      <main>
+      <main id="main">
         <Hero />
         <StatsBar stats={stats} />
         <section id="schedule" aria-label="Class Schedule">
@@ -38,12 +38,16 @@ export default function Home() {
         <section id="beginners" aria-label="What to Expect">
           <BeginnerOnboarding />
         </section>
-        <GymFeatures features={features} />
+        <section aria-label="Gym Features">
+          <GymFeatures features={features} />
+        </section>
         <Testimonials testimonials={testimonials} />
         <section id="membership" aria-label="Membership Plans">
           <Membership plans={membershipPlans} />
         </section>
-        <CtaBanner />
+        <section aria-label="Free Trial Call to Action">
+          <CtaBanner />
+        </section>
         <section id="faq" aria-label="Frequently Asked Questions">
           <FAQ items={faq} />
         </section>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import type { Discipline } from '@/data/gym';
 
 interface FreeTrialModalProps {
@@ -8,6 +9,7 @@ interface FreeTrialModalProps {
 }
 
 const disciplines: Discipline[] = ['BJJ', 'Muay Thai', 'Wrestling', 'MMA Striking'];
+const HEADING_ID = 'trial-modal-heading';
 
 export default function FreeTrialModal({ onClose }: FreeTrialModalProps) {
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
@@ -16,10 +18,33 @@ export default function FreeTrialModal({ onClose }: FreeTrialModalProps) {
   const [firstName, setFirstName] = useState('');
   const [phone, setPhone] = useState('');
   const overlayRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
+    closeButtonRef.current?.focus();
+
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        onClose();
+        return;
+      }
+      if (e.key !== 'Tab' || !dialogRef.current) return;
+
+      const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener('keydown', handleKey);
     document.body.style.overflow = 'hidden';
@@ -41,13 +66,19 @@ export default function FreeTrialModal({ onClose }: FreeTrialModalProps) {
   const totalSteps = 3;
   const currentStep = Math.min(step, totalSteps) as 1 | 2 | 3;
 
-  return (
+  return createPortal(
     <div
       ref={overlayRef}
       onClick={handleOverlayClick}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-[100] flex items-start justify-center sm:items-center overflow-y-auto bg-black/80 backdrop-blur-sm p-4"
     >
-      <div className="w-full max-w-lg bg-[#18181B] border border-[#27272A] shadow-2xl relative flex flex-col">
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={HEADING_ID}
+        className="w-full max-w-lg bg-[#18181B] border border-[#27272A] shadow-2xl relative flex flex-col my-auto"
+      >
 
         {/* Card header strip */}
         <div className="flex items-center justify-between border-b border-[#27272A] px-6 py-4">
@@ -59,6 +90,7 @@ export default function FreeTrialModal({ onClose }: FreeTrialModalProps) {
             </span>
           </div>
           <button
+            ref={closeButtonRef}
             onClick={onClose}
             aria-label="Close"
             className="font-mono text-[#A1A1AA] hover:text-white text-xl leading-none transition-colors cursor-pointer"
@@ -90,7 +122,7 @@ export default function FreeTrialModal({ onClose }: FreeTrialModalProps) {
               <p className="font-mono text-[10px] text-[#EF4444] uppercase tracking-[0.2em] mb-3">
                 Step 1 of 3
               </p>
-              <h2 className="font-display font-black uppercase text-2xl text-white mb-6 leading-tight">
+              <h2 id={HEADING_ID} className="font-display font-black uppercase text-2xl text-white mb-6 leading-tight">
                 What do you want to train?
               </h2>
               <div className="grid grid-cols-2 gap-px bg-[#27272A]">
@@ -115,7 +147,7 @@ export default function FreeTrialModal({ onClose }: FreeTrialModalProps) {
               <p className="font-mono text-[10px] text-[#EF4444] uppercase tracking-[0.2em] mb-3">
                 Step 2 of 3
               </p>
-              <h2 className="font-display font-black uppercase text-2xl text-white mb-2 leading-tight">
+              <h2 id={HEADING_ID} className="font-display font-black uppercase text-2xl text-white mb-2 leading-tight">
                 Your experience level
               </h2>
               <p className="font-mono text-xs text-[#A1A1AA] mb-6">
@@ -149,33 +181,35 @@ export default function FreeTrialModal({ onClose }: FreeTrialModalProps) {
               <p className="font-mono text-[10px] text-[#EF4444] uppercase tracking-[0.2em] mb-3">
                 Step 3 of 3
               </p>
-              <h2 className="font-display font-black uppercase text-2xl text-white mb-6 leading-tight">
+              <h2 id={HEADING_ID} className="font-display font-black uppercase text-2xl text-white mb-6 leading-tight">
                 Book your spot
               </h2>
               <div className="flex flex-col gap-4">
                 <div>
-                  <label className="font-mono text-[10px] text-[#A1A1AA] uppercase tracking-widest block mb-2">
+                  <label htmlFor="trial-first-name" className="font-mono text-[10px] text-[#A1A1AA] uppercase tracking-widest block mb-2">
                     First Name
                   </label>
                   <input
+                    id="trial-first-name"
                     type="text"
                     required
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
-                    className="w-full bg-[#09090B] border border-[#27272A] px-4 py-3 font-mono text-sm text-[#FAFAFA] focus:border-[#EF4444] focus:outline-none transition-colors"
+                    className="w-full bg-[#09090B] border border-[#27272A] px-4 py-3 font-mono text-sm text-[#FAFAFA] focus-visible:border-[#EF4444] focus-visible:outline-2 focus-visible:outline-[#EF4444] focus-visible:outline-offset-1 transition-colors"
                     placeholder="Your first name"
                   />
                 </div>
                 <div>
-                  <label className="font-mono text-[10px] text-[#A1A1AA] uppercase tracking-widest block mb-2">
+                  <label htmlFor="trial-phone" className="font-mono text-[10px] text-[#A1A1AA] uppercase tracking-widest block mb-2">
                     Phone Number
                   </label>
                   <input
+                    id="trial-phone"
                     type="tel"
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full bg-[#09090B] border border-[#27272A] px-4 py-3 font-mono text-sm text-[#FAFAFA] focus:border-[#EF4444] focus:outline-none transition-colors"
+                    className="w-full bg-[#09090B] border border-[#27272A] px-4 py-3 font-mono text-sm text-[#FAFAFA] focus-visible:border-[#EF4444] focus-visible:outline-2 focus-visible:outline-[#EF4444] focus-visible:outline-offset-1 transition-colors"
                     placeholder="+1 (555) 000-0000"
                   />
                 </div>
@@ -204,7 +238,7 @@ export default function FreeTrialModal({ onClose }: FreeTrialModalProps) {
                   <path strokeLinecap="square" strokeLinejoin="miter" d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <h2 className="font-display font-black uppercase text-2xl text-white mb-3">
+              <h2 id={HEADING_ID} className="font-display font-black uppercase text-2xl text-white mb-3">
                 You&apos;re Booked
               </h2>
               <p className="font-sans text-[#A1A1AA] text-sm leading-relaxed max-w-xs mx-auto mb-2">
@@ -244,6 +278,7 @@ export default function FreeTrialModal({ onClose }: FreeTrialModalProps) {
         )}
 
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

@@ -1,7 +1,5 @@
-'use client';
-
 import type { GymFeature } from '@/data/gym';
-import { useScrollReveal } from '@/hooks/useScrollReveal';
+import ScrollReveal from './ScrollReveal';
 
 interface GymFeaturesProps {
   features: GymFeature[];
@@ -29,20 +27,12 @@ function CheckIcon() {
   );
 }
 
-const reveal = (visible: boolean, delay: number) => ({
-  opacity: visible ? 1 : 0,
-  transform: visible ? 'none' : 'translateY(24px)',
-  transition: `opacity 0.55s ease ${delay}ms, transform 0.55s ease ${delay}ms`,
-});
-
 export default function GymFeatures({ features }: GymFeaturesProps) {
-  const { ref, visible } = useScrollReveal();
-
   return (
-    <div ref={ref} className="py-24 px-6 md:px-12 lg:px-24">
+    <ScrollReveal className="py-24 px-6 md:px-12 lg:px-24">
       <div className="max-w-screen-2xl mx-auto">
 
-        <div style={reveal(visible, 0)}>
+        <div className="reveal-item">
           <div className="flex items-center gap-4 mb-4">
             <span className="font-mono text-xs text-muted uppercase tracking-widest">The Facility</span>
             <span className="flex-1 h-px bg-accent" />
@@ -59,10 +49,10 @@ export default function GymFeatures({ features }: GymFeaturesProps) {
           {features.map((feature, i) => (
             <div
               key={feature.label}
-              className="group border border-border p-8 flex gap-5 items-start
+              className="reveal-item group border border-border p-8 flex gap-5 items-start
                          transition-colors duration-150
                          hover:bg-[#1C1C1F] hover:border-l-2 hover:border-l-accent"
-              style={reveal(visible, i * 80)}
+              style={{ transitionDelay: `${i * 80}ms` }}
             >
               <CheckIcon />
               <div>
@@ -76,6 +66,6 @@ export default function GymFeatures({ features }: GymFeaturesProps) {
         </div>
 
       </div>
-    </div>
+    </ScrollReveal>
   );
 }
