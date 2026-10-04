@@ -1,24 +1,36 @@
-'use client';
+import { onboardingSteps } from '@/data/gym';
+import ScrollReveal from './ScrollReveal';
+import SectionHeader from './SectionHeader';
+import TrialTrigger from './TrialTrigger';
 
-import { useEffect, useRef, useState } from 'react';
-import { onboardingSteps, type OnboardingStep } from '@/data/gym';
+const iconProps = {
+  width: 28,
+  height: 28,
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 1.5,
+  strokeLinecap: 'square' as const,
+  strokeLinejoin: 'miter' as const,
+  'aria-hidden': true,
+};
 
 const stepIcons: Record<string, React.ReactNode> = {
   '01': (
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter">
+    <svg {...iconProps}>
       <rect x="3" y="2" width="13" height="20" />
       <line x1="16" y1="12" x2="21" y2="12" />
       <polyline points="19 10 21 12 19 14" />
     </svg>
   ),
   '02': (
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter">
+    <svg {...iconProps}>
       <circle cx="12" cy="7" r="4" />
       <path d="M4 21v-2a8 8 0 0116 0v2" />
     </svg>
   ),
   '03': (
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter">
+    <svg {...iconProps}>
       <circle cx="12" cy="12" r="9" />
       <circle cx="12" cy="12" r="4" />
       <line x1="12" y1="3" x2="12" y2="8" />
@@ -28,140 +40,53 @@ const stepIcons: Record<string, React.ReactNode> = {
     </svg>
   ),
   '04': (
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter">
+    <svg {...iconProps}>
       <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
     </svg>
   ),
 };
 
-type Step = OnboardingStep;
-
-function StepRow({
-  step,
-  index,
-  isLast,
-  visible,
-}: {
-  step: Step;
-  index: number;
-  isLast: boolean;
-  visible: boolean;
-}) {
-  return (
-    <div
-      className="relative flex gap-0 md:gap-6 items-stretch"
-      style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? 'translateY(0)' : 'translateY(32px)',
-        transition: 'opacity 0.55s ease, transform 0.55s ease',
-        transitionDelay: visible ? `${index * 130}ms` : '0ms',
-      }}
-    >
-      {/* Timeline spine */}
-      <div className="flex flex-col items-center w-10 shrink-0 pt-2">
-        <div className="w-3 h-3 bg-accent shrink-0" />
-        {!isLast && <div className="w-px flex-1 bg-border mt-2" />}
-      </div>
-
-      {/* Content card */}
-      <div className="relative overflow-hidden flex-1 bg-surface border border-border p-8 md:p-10 mb-px group hover:border-[#3F3F46] transition-colors duration-300">
-
-        {/* Ghost watermark number */}
-        <span
-          className="pointer-events-none select-none absolute right-6 top-1/2 -translate-y-1/2 font-display font-black uppercase leading-none text-foreground"
-          style={{ fontSize: 'clamp(6rem, 13vw, 10rem)', opacity: 0.04 }}
-          aria-hidden="true"
-        >
-          {step.number}
-        </span>
-
-        {/* Top row: step label + icon */}
-        <div className="flex items-center justify-between mb-5">
-          <span className="font-mono text-sm text-accent uppercase tracking-widest">
-            Step {step.number}
-          </span>
-          <span className="text-[#3F3F46] group-hover:text-accent transition-colors duration-300">
-            {stepIcons[step.number]}
-          </span>
-        </div>
-
-        {/* Divider */}
-        <div className="border-t border-border mb-5" />
-
-        {/* Title */}
-        <h3
-          className="font-display font-black uppercase text-white leading-none mb-4"
-          style={{ fontSize: 'clamp(2rem, 4.5vw, 3.25rem)' }}
-        >
-          {step.title}
-        </h3>
-
-        {/* Body */}
-        <p className="font-sans text-base text-muted leading-relaxed max-w-2xl">
-          {step.body}
-        </p>
-      </div>
-    </div>
-  );
-}
-
 export default function BeginnerOnboarding() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section className="py-24 px-6 md:px-12 lg:px-24">
-      <div className="max-w-screen-2xl mx-auto">
-
-        {/* Section header */}
-        <div className="mb-14">
-          <p className="font-mono text-sm text-muted uppercase tracking-widest mb-3">On Day One</p>
-          <div className="flex items-end gap-5 flex-wrap">
-            <h2
-              className="font-display font-black uppercase text-white leading-none"
-              style={{ fontSize: 'clamp(2.5rem, 7vw, 5rem)' }}
-            >
-              What to Expect
-            </h2>
-            <span
-              className="font-display font-black uppercase text-accent leading-none mb-1 hidden md:block"
-              style={{ fontSize: 'clamp(1rem, 2vw, 1.4rem)' }}
-            >
-              Four steps. No surprises.
-            </span>
-          </div>
-          <div className="mt-5 w-16 h-0.5 bg-accent" />
+    <ScrollReveal className="py-20 md:py-28 px-5 sm:px-8 lg:px-12" threshold={0.1}>
+      <div className="max-w-7xl mx-auto">
+        <div className="reveal-item">
+          <SectionHeader
+            eyebrow="Your First Class"
+            title="What to Expect"
+            intro="Four steps. No surprises. Nobody spars on day one."
+          />
         </div>
 
-        {/* Timeline */}
-        <div ref={ref} className="flex flex-col gap-0">
+        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border">
           {onboardingSteps.map((step, index) => (
-            <StepRow
+            <li
               key={step.number}
-              step={step}
-              index={index}
-              isLast={index === onboardingSteps.length - 1}
-              visible={visible}
-            />
+              className="reveal-item group relative overflow-hidden bg-surface px-6 py-10 md:py-12 flex flex-col items-center text-center hover:bg-surface-raised transition-colors"
+              style={{ transitionDelay: `${index * 120}ms` }}
+            >
+              <span className="relative w-14 h-14 border border-border-strong flex items-center justify-center text-muted group-hover:text-white group-hover:border-white transition-colors">
+                {stepIcons[step.number]}
+              </span>
+
+              <p className="relative font-mono text-[11px] text-muted uppercase tracking-[0.25em] mt-6">
+                Step {step.number}
+              </p>
+              <h3 className="relative font-display font-black uppercase text-white text-3xl leading-none mt-2">
+                {step.title}
+              </h3>
+              <p className="relative font-sans text-sm text-muted leading-relaxed mt-4 max-w-xs">{step.body}</p>
+            </li>
           ))}
+        </ol>
+
+        <div className="reveal-item flex flex-col items-center mt-12 gap-4" style={{ transitionDelay: '480ms' }}>
+          <TrialTrigger variant="hero" label="Book Your First Class" />
+          <p className="font-mono text-[11px] text-muted uppercase tracking-widest">
+            Shorts and a t-shirt. That&apos;s all you need.
+          </p>
         </div>
       </div>
-    </section>
+    </ScrollReveal>
   );
 }

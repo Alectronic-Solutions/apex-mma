@@ -1,70 +1,40 @@
 import type { GymFeature } from '@/data/gym';
 import ScrollReveal from './ScrollReveal';
+import SectionHeader from './SectionHeader';
 
 interface GymFeaturesProps {
   features: GymFeature[];
 }
 
-function CheckIcon() {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 20 20"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="shrink-0 mt-0.5"
-      aria-hidden="true"
-    >
-      <polyline
-        points="3,10.5 8,15.5 17,5"
-        stroke="#EF4444"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 export default function GymFeatures({ features }: GymFeaturesProps) {
   return (
-    <ScrollReveal className="py-24 px-6 md:px-12 lg:px-24">
-      <div className="max-w-screen-2xl mx-auto">
-
+    <ScrollReveal className="py-20 md:py-28 px-5 sm:px-8 lg:px-12 bg-surface/40 border-y border-border">
+      <div className="max-w-7xl mx-auto">
         <div className="reveal-item">
-          <div className="flex items-center gap-4 mb-4">
-            <span className="font-mono text-xs text-muted uppercase tracking-widest">The Facility</span>
-            <span className="flex-1 h-px bg-accent" />
-          </div>
-          <h2
-            className="font-display font-black uppercase text-white mb-16 leading-none"
-            style={{ fontSize: 'clamp(2.5rem, 6vw, 4.5rem)' }}
-          >
-            The Mat Is Clean
-          </h2>
+          <SectionHeader
+            eyebrow="The Facility"
+            title="The Mat Is Clean"
+            intro="3,500 square feet in Riverside's Industrial District. Built for training, cleaned like a clinic."
+          />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 -m-px">
+        <ul className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border">
           {features.map((feature, i) => (
-            <div
+            <li
               key={feature.label}
-              className="reveal-item group border border-border p-8 flex gap-5 items-start
-                         transition-colors duration-150
-                         hover:bg-[#1C1C1F] hover:border-l-2 hover:border-l-accent"
-              style={{ transitionDelay: `${i * 80}ms` }}
+              className="reveal-item bg-background px-3 py-7 sm:px-6 sm:py-8 flex flex-col items-center text-center hover:bg-surface transition-colors"
+              style={{ transitionDelay: `${i * 70}ms` }}
             >
-              <CheckIcon />
-              <div>
-                <p className="font-display font-black uppercase text-white text-lg leading-tight">
-                  {feature.label}
-                </p>
-                <p className="font-mono text-sm text-muted mt-1.5 leading-relaxed">{feature.detail}</p>
-              </div>
-            </div>
+              <svg width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden="true" className="text-white">
+                <polyline points="3,10.5 8,15.5 17,5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="square" />
+              </svg>
+              <p className="font-display font-black uppercase text-white text-base sm:text-xl leading-tight mt-4">
+                {feature.label}
+              </p>
+              <p className="font-mono text-[11px] sm:text-xs text-muted mt-2 leading-relaxed max-w-60">{feature.detail}</p>
+            </li>
           ))}
-        </div>
-
+        </ul>
       </div>
     </ScrollReveal>
   );

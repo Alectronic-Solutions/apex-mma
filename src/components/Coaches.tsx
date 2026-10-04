@@ -1,13 +1,11 @@
 import Image from 'next/image';
 import type { Coach } from '@/data/gym';
+import { asset } from '@/lib/site';
 import ScrollReveal from './ScrollReveal';
+import SectionHeader from './SectionHeader';
 
-const COACH_PHOTOS: Record<string, string> = {
-  'rafael-monteiro': 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=533&fit=crop&q=80&grayscale',
-  'kanya-srisawat':  'https://images.unsplash.com/photo-1607962837359-5e7e89f86776?w=400&h=533&fit=crop&q=80&grayscale',
-  'marcus-webb':     'https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=400&h=533&fit=crop&q=80&grayscale',
-  'daria-volkov':    'https://images.unsplash.com/photo-1594381898411-846e7d193883?w=400&h=533&fit=crop&q=80&grayscale',
-};
+// Self-hosted, from Unsplash (free license). Filenames follow the coach id.
+const coachPhoto = (id: string) => asset(`/images/coach-${id}.jpg`);
 
 interface CoachesProps {
   coaches: Coach[];
@@ -15,94 +13,79 @@ interface CoachesProps {
 
 export default function Coaches({ coaches }: CoachesProps) {
   return (
-    <ScrollReveal className="py-24 px-6 md:px-12 lg:px-24">
-      <div className="max-w-screen-2xl mx-auto">
+    <ScrollReveal className="py-20 md:py-28 px-5 sm:px-8 lg:px-12">
+      <div className="max-w-7xl mx-auto">
         <div className="reveal-item">
-          <p className="font-mono text-xs text-muted uppercase tracking-widest mb-2">Coaches</p>
-          <h2 className="font-display font-black uppercase text-white mb-12"
-            style={{ fontSize: 'clamp(2rem, 6vw, 4rem)' }}
-          >
-            Coaching Staff
-          </h2>
+          <SectionHeader
+            eyebrow="Coaches"
+            title="Coaching Staff"
+            intro="World titles, verified lineage, and years of teaching beginners. Every class is run by one of these four."
+          />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-border">
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border">
           {coaches.map((coach, i) => (
-            <div
+            <li
               key={coach.id}
-              className="reveal-item bg-surface flex flex-col"
+              className="reveal-item group bg-surface flex flex-col"
               style={{ transitionDelay: `${i * 100}ms` }}
             >
-              <div className="aspect-3/4 overflow-hidden relative">
+              <div className="aspect-4/3 sm:aspect-3/4 overflow-hidden relative">
                 <Image
-                  src={COACH_PHOTOS[coach.id]}
+                  src={coachPhoto(coach.id)}
                   alt={`${coach.name}, ${coach.role} at Apex MMA`}
                   fill
-                  className="object-cover object-top grayscale"
-                  sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+                  className="object-cover object-[50%_25%] grayscale group-hover:grayscale-0 group-hover:scale-[1.03] transition-[filter,transform] duration-700"
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                 />
+                <div className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-b from-transparent to-surface" aria-hidden="true" />
               </div>
 
-              <div className="p-6 flex flex-col flex-1 gap-4">
-                <div>
-                  <p className="font-mono text-xs text-muted uppercase tracking-widest mb-2">
-                    {coach.role}
-                  </p>
-                  <h3 className="font-display font-black uppercase text-white text-xl leading-tight">
-                    {coach.name}
-                  </h3>
-                </div>
+              <div className="px-6 pb-8 pt-2 flex flex-col items-center text-center flex-1">
+                <p className="font-mono text-[11px] text-accent uppercase tracking-[0.2em]">{coach.role}</p>
+                <h3 className="font-display font-black uppercase text-white text-3xl leading-none mt-2">
+                  {coach.name}
+                </h3>
 
-                <div className="border-t border-border" />
-
-                {coach.record ? (
-                  <div>
-                    <p className="font-mono text-xs text-muted uppercase tracking-widest mb-1">Record</p>
-                    <p className="font-mono text-sm text-white">
-                      {coach.record.wins}W &middot; {coach.record.losses}L
-                      {coach.record.draws > 0 && ` · ${coach.record.draws}D`}
-                    </p>
-                    <p className="font-mono text-xs text-muted mt-0.5">{coach.record.notes}</p>
+                <dl className="grid grid-cols-2 gap-px bg-border border border-border w-full mt-6">
+                  <div className="bg-background px-3 py-3">
+                    <dt className="font-mono text-[10px] text-muted uppercase tracking-widest">Record</dt>
+                    <dd className="font-mono text-sm text-white mt-1 tabular-nums">
+                      {coach.record
+                        ? `${coach.record.wins}–${coach.record.losses}${coach.record.draws > 0 ? `–${coach.record.draws}` : ''}`
+                        : '—'}
+                    </dd>
                   </div>
-                ) : (
-                  coach.rank && (
-                    <div>
-                      <p className="font-mono text-xs text-muted uppercase tracking-widest mb-1">Rank</p>
-                      <p className="font-mono text-sm text-white">{coach.rank}</p>
-                      {coach.lineage && coach.lineage.length > 0 && (
-                        <div className="mt-2 space-y-0.5">
-                          {coach.lineage.map((name, idx) => (
-                            <p key={name} className="font-mono text-xs text-muted leading-relaxed">
-                              {idx > 0 && <span className="text-accent">↓ </span>}
-                              {name}
-                            </p>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  )
+                  <div className="bg-background px-3 py-3">
+                    <dt className="font-mono text-[10px] text-muted uppercase tracking-widest">
+                      {coach.rank ? 'Rank' : 'Notes'}
+                    </dt>
+                    <dd className="font-mono text-sm text-white mt-1">{coach.rank ?? coach.record?.notes}</dd>
+                  </div>
+                </dl>
+
+                {coach.lineage && coach.lineage.length > 0 && (
+                  <p className="font-mono text-[11px] text-muted mt-4 leading-relaxed">
+                    <span className="uppercase tracking-widest">Lineage </span>
+                    {coach.lineage.join(' → ')}
+                  </p>
                 )}
 
-                <div className="border-t border-border" />
-
-                <ul className="space-y-1.5 flex-1">
+                <ul className="mt-6 space-y-2 w-full">
                   {coach.credentials.map((cred) => (
-                    <li key={cred} className="font-mono text-xs text-muted flex gap-2">
-                      <span className="text-accent shrink-0">—</span>
+                    <li key={cred} className="font-mono text-xs text-white/80 leading-relaxed">
                       {cred}
                     </li>
                   ))}
                 </ul>
 
-                <div className="border-t border-border" />
+                <div className="w-8 h-px bg-border-strong my-6" />
 
-                <p className="font-sans text-xs text-muted leading-relaxed">
-                  {coach.bio}
-                </p>
+                <p className="font-sans text-sm text-muted leading-relaxed">{coach.bio}</p>
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </ScrollReveal>
   );

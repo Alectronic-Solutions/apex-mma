@@ -1,6 +1,7 @@
 import Navigation from '@/components/Navigation';
 import Hero from '@/components/Hero';
 import StatsBar from '@/components/StatsBar';
+import Programs from '@/components/Programs';
 import ClassSchedule from '@/components/ClassSchedule';
 import Coaches from '@/components/Coaches';
 import BeginnerOnboarding from '@/components/BeginnerOnboarding';
@@ -11,9 +12,11 @@ import CtaBanner from '@/components/CtaBanner';
 import FAQ from '@/components/FAQ';
 import LocationHours from '@/components/LocationHours';
 import Footer from '@/components/Footer';
+import MobileCtaBar from '@/components/MobileCtaBar';
 import {
   schedule,
   coaches,
+  programs,
   stats,
   features,
   testimonials,
@@ -29,6 +32,9 @@ export default function Home() {
       <main id="main">
         <Hero />
         <StatsBar stats={stats} />
+        <section id="programs" aria-label="Programs">
+          <Programs programs={programs} coaches={coaches} />
+        </section>
         <section id="schedule" aria-label="Class Schedule">
           <ClassSchedule slots={schedule} coaches={coaches} />
         </section>
@@ -38,7 +44,7 @@ export default function Home() {
         <section id="beginners" aria-label="What to Expect">
           <BeginnerOnboarding />
         </section>
-        <section aria-label="Gym Features">
+        <section id="facility" aria-label="Gym Facility">
           <GymFeatures features={features} />
         </section>
         <Testimonials testimonials={testimonials} />
@@ -51,9 +57,12 @@ export default function Home() {
         <section id="faq" aria-label="Frequently Asked Questions">
           <FAQ items={faq} />
         </section>
-        <LocationHours location={location} />
+        <section id="location" aria-label="Location and Hours">
+          <LocationHours location={location} />
+        </section>
       </main>
       <Footer />
+      <MobileCtaBar />
     </>
   );
 }

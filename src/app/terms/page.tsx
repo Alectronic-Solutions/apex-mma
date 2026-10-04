@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import Footer from '@/components/Footer';
+import Navigation from '@/components/Navigation';
+import { asset } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Terms of Use | Apex MMA',
@@ -131,32 +132,29 @@ const sections = [
 
 export default function TermsPage() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
-      <div className="border-b border-border px-6 md:px-12 lg:px-24 py-4">
-        <Link
-          href="/"
-          className="font-mono text-xs text-muted uppercase tracking-widest hover:text-white transition-colors duration-200"
-        >
-          Back to Apex MMA
-        </Link>
-      </div>
-
-      <section className="py-24 px-6 md:px-12 lg:px-24">
-        <div className="max-w-screen-lg mx-auto">
-          <p className="font-mono text-sm text-muted uppercase tracking-widest mb-3">Legal</p>
+    <>
+    <Navigation onHome={false} />
+    <main className="min-h-screen bg-background text-foreground pt-16">
+      <section className="pt-20 pb-16 md:pt-28 px-5 sm:px-8 border-b border-border">
+        <div className="max-w-3xl mx-auto flex flex-col items-center text-center">
+          <nav aria-label="Breadcrumb" className="font-mono text-[11px] text-muted uppercase tracking-[0.25em] mb-5">
+            <a href={asset('/')} className="hover:text-white transition-colors">Home</a>
+            <span className="mx-2" aria-hidden="true">/</span>
+            <span className="text-white">Legal</span>
+          </nav>
           <h1
             className="font-display font-black uppercase text-white leading-none"
             style={{ fontSize: 'clamp(2.5rem, 7vw, 5rem)' }}
           >
             Terms of Use
           </h1>
-          <div className="mt-5 w-16 h-0.5 bg-accent" />
+          <div className="mt-6 w-8 h-px bg-border-strong" />
           <p className="font-mono text-xs text-muted mt-6">Effective Date: January 1, 2025</p>
         </div>
       </section>
 
-      <section className="pb-24 px-6 md:px-12 lg:px-24">
-        <div className="max-w-screen-lg mx-auto space-y-12">
+      <section className="py-16 md:py-20 px-5 sm:px-8">
+        <div className="max-w-3xl mx-auto space-y-12">
           {sections.map((section) => (
             <div key={section.title} className="border-t border-border pt-10">
               <h2 className="font-display font-black uppercase text-white text-2xl mb-4">
@@ -172,7 +170,7 @@ export default function TermsPage() {
                   <ul className="space-y-2 pl-4">
                     {section.list.map((item, i) => (
                       <li key={i} className="text-muted leading-relaxed flex gap-3">
-                        <span className="text-accent mt-1.5 shrink-0 w-1 h-1 bg-accent rounded-full block" />
+                        <span className="mt-2.5 shrink-0 w-1.5 h-px bg-muted block" aria-hidden="true" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -187,7 +185,8 @@ export default function TermsPage() {
         </div>
       </section>
 
-      <Footer />
     </main>
+    <Footer />
+    </>
   );
 }

@@ -87,6 +87,16 @@ export interface OnboardingStep {
   body: string;
 }
 
+export interface Program {
+  id: string;
+  discipline: Discipline;
+  name: string;
+  tagline: string;
+  summary: string;
+  details: string[];
+  coachId: string;
+}
+
 export interface GymLocation {
   street: string;
   city: string;
@@ -191,6 +201,45 @@ export const coaches: Coach[] = [
     ],
     bio: 'Daria competed for Bellator from 2015 to 2021. She retired with 8 stoppages and has spent the three years since developing a striking curriculum for fighters at every experience level.',
     nationality: 'Russian',
+  },
+];
+
+export const programs: Program[] = [
+  {
+    id: 'bjj',
+    discipline: 'BJJ',
+    name: 'Brazilian Jiu-Jitsu',
+    tagline: 'Gi & No-Gi',
+    summary: 'Ground grappling built on leverage and position. The IBJJF belt curriculum, taught in a fixed order so every class builds on the last.',
+    details: ['Fundamentals, All Levels & Open Mat', 'Belt promotions twice a year', '9 sessions per week'],
+    coachId: 'rafael-monteiro',
+  },
+  {
+    id: 'muay-thai',
+    discipline: 'Muay Thai',
+    name: 'Muay Thai',
+    tagline: 'The Art of Eight Limbs',
+    summary: 'Traditional Thai stand-up: punches, kicks, elbows, knees and the clinch. Pad work with a coach every session.',
+    details: ['Loaner gloves for your first class', 'Technical sparring by invitation', '7 sessions per week'],
+    coachId: 'kanya-srisawat',
+  },
+  {
+    id: 'wrestling',
+    discipline: 'Wrestling',
+    name: 'Wrestling',
+    tagline: 'Takedowns & Control',
+    summary: 'Folkstyle and freestyle fundamentals: stance, level changes, shots and top control. The base every grappler needs.',
+    details: ['Drill-first, low-impact entry', 'Pairs well with BJJ', '4 sessions per week'],
+    coachId: 'marcus-webb',
+  },
+  {
+    id: 'mma-striking',
+    discipline: 'MMA Striking',
+    name: 'MMA Striking',
+    tagline: 'Boxing for the Cage',
+    summary: 'Boxing and kickboxing adapted for mixed rules: footwork against the fence, defending takedowns while striking.',
+    details: ['Fundamentals through fight prep', 'Amateur competition pathway', '5 sessions per week'],
+    coachId: 'daria-volkov',
   },
 ];
 

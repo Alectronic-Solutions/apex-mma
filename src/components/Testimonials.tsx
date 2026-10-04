@@ -1,157 +1,169 @@
 'use client';
 
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import type { Testimonial } from '@/data/gym';
+import SectionHeader from './SectionHeader';
+import { asset } from '@/lib/site';
 
-const AVATARS: Record<string, string> = {
-  'james-t':  'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&q=80&grayscale',
-  'priya-n':  'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&q=80&grayscale',
-  'daniel-r': 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&q=80&grayscale',
-  'sofia-k':  'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&q=80&grayscale',
-};
+const avatar = (id: string) => asset(`/images/avatar-${id}.jpg`);
+
+const AUTOPLAY_MS = 6000;
+const SWIPE_PX = 40;
 
 interface TestimonialsProps {
   testimonials: Testimonial[];
 }
 
+function Arrow({ dir }: { dir: 'left' | 'right' }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+      <path
+        d={dir === 'left' ? 'M10 3 L5 8 L10 13' : 'M6 3 L11 8 L6 13'}
+        stroke="currentColor"
+        strokeWidth="1.5"
+        fill="none"
+      />
+    </svg>
+  );
+}
+
 export default function Testimonials({ testimonials }: TestimonialsProps) {
   const [active, setActive] = useState(0);
-  const [minH, setMinH] = useState<number | undefined>(undefined);
   const [hoverPaused, setHoverPaused] = useState(false);
   const [manualPaused, setManualPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+  const count = testimonials.length;
   const isPaused = hoverPaused || manualPaused;
-  const containerRef = useRef<HTMLDivElement>(null);
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  // Lock height to tallest card after first render
-  useEffect(() => {
-    if (!containerRef.current) return;
-    const cards = containerRef.current.querySelectorAll<HTMLElement>('[data-card]');
-    let max = 0;
-    cards.forEach(c => { if (c.offsetHeight > max) max = c.offsetHeight; });
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- DOM measurement, not derivable at render time
-    if (max > 0) setMinH(max);
-  }, []);
-
-  const startInterval = useCallback(() => {
-    intervalRef.current = setInterval(
-      () => setActive(i => (i + 1) % testimonials.length),
-      5000
-    );
-  }, [testimonials.length]);
+  const go = (delta: number) => setActive((i) => (i + delta + count) % count);
 
   useEffect(() => {
-    if (isPaused) {
-      if (intervalRef.current) clearInterval(intervalRef.current);
-      return;
-    }
-    startInterval();
-    return () => { if (intervalRef.current) clearInterval(intervalRef.current); };
-  }, [startInterval, isPaused]);
+    if (isPaused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const id = setInterval(() => setActive((i) => (i + 1) % count), AUTOPLAY_MS);
+    return () => clearInterval(id);
+  }, [isPaused, count, active]);
 
-  const pauseOnHover = () => setHoverPaused(true);
-  const resumeFromHover = () => setHoverPaused(false);
+  const onTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+    setHoverPaused(true);
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const start = touchStartX.current;
+    touchStartX.current = null;
+    setHoverPaused(false);
+    if (start === null) return;
+    const dx = e.changedTouches[0].clientX - start;
+    if (Math.abs(dx) > SWIPE_PX) go(dx < 0 ? 1 : -1);
+  };
 
   return (
-    <div className="py-24 px-6 md:px-12 lg:px-24">
-      <div className="max-w-screen-2xl mx-auto">
-        <p className="font-mono text-xs text-muted uppercase tracking-widest mb-2">From the Mats</p>
-        <h2
-          className="font-display font-black uppercase text-white mb-12"
-          style={{ fontSize: 'clamp(2rem, 6vw, 4rem)' }}
-        >
-          Four Members
-        </h2>
+    <section aria-labelledby="testimonials-heading" className="py-20 md:py-28 px-5 sm:px-8 lg:px-12">
+      <div className="max-w-7xl mx-auto">
+        <SectionHeader id="testimonials-heading" eyebrow="From the Mats" title="In Their Words" />
 
-        {/* Carousel */}
         <div
-          ref={containerRef}
           role="region"
           aria-roledescription="carousel"
           aria-label="Member testimonials"
-          className="relative bg-border"
-          style={{ minHeight: minH }}
-          onMouseEnter={pauseOnHover}
-          onMouseLeave={resumeFromHover}
-          onFocus={pauseOnHover}
-          onBlur={resumeFromHover}
+          className="relative max-w-3xl mx-auto"
+          onMouseEnter={() => setHoverPaused(true)}
+          onMouseLeave={() => setHoverPaused(false)}
+          onFocus={() => setHoverPaused(true)}
+          onBlur={() => setHoverPaused(false)}
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
         >
           <span className="sr-only" aria-live="polite">
-            {`Showing testimonial ${active + 1} of ${testimonials.length}, from ${testimonials[active]?.name}`}
+            {`Testimonial ${active + 1} of ${count}, from ${testimonials[active]?.name}`}
           </span>
-          {testimonials.map((t, i) => (
-            <div
-              key={t.id}
-              data-card
-              className="bg-surface p-8 flex flex-col"
-              style={{
-                position: minH ? 'absolute' : 'relative',
-                inset: 0,
-                opacity: i === active ? 1 : 0,
-                transition: 'opacity 600ms ease',
-                pointerEvents: i === active ? 'auto' : 'none',
-              }}
-            >
-              <span
-                className="font-display font-black text-accent leading-none select-none"
-                aria-hidden="true"
-                style={{ fontSize: 'clamp(3rem, 6vw, 5rem)' }}
-              >
-                &ldquo;
-              </span>
-              <p className="font-sans text-base text-foreground italic leading-relaxed mt-2">
-                {t.quote}
-              </p>
-              <div className="border-t border-border mt-auto pt-6">
-                <div className="flex items-center gap-3">
-                  <Image
-                    src={AVATARS[t.id]}
-                    alt={`${t.name}, ${t.level} member`}
-                    width={40}
-                    height={40}
-                    className="grayscale object-cover shrink-0"
-                  />
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <span className="font-display font-black uppercase text-white text-sm truncate">
-                        {t.name}
-                      </span>
-                      <span className="font-mono text-xs text-muted shrink-0">{t.level}</span>
-                    </div>
-                    <p className="font-mono text-xs text-muted mt-1">
-                      {t.discipline} &middot; {t.memberSince}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
 
-        {/* Dot indicators + pause/play control */}
-        <div className="flex items-center gap-4 mt-6">
-          <div className="flex gap-2">
+          {/* All slides share one grid cell, so the box is always as tall as the longest quote. */}
+          <div className="grid border border-border bg-surface">
             {testimonials.map((t, i) => (
-              <button
+              <figure
                 key={t.id}
-                onClick={() => setActive(i)}
-                aria-label={`Show testimonial from ${t.name}`}
-                aria-current={i === active}
-                className="w-2 h-2 transition-colors duration-300 cursor-pointer"
-                style={{ backgroundColor: i === active ? '#EF4444' : '#27272A' }}
-              />
+                aria-hidden={i !== active}
+                className={`col-start-1 row-start-1 flex flex-col items-center text-center px-6 py-12 sm:px-14 sm:py-14 transition-opacity duration-500 ${
+                  i === active ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                }`}
+              >
+                <span
+                  className="font-display font-black text-white/15 leading-none select-none h-12"
+                  aria-hidden="true"
+                  style={{ fontSize: '6rem' }}
+                >
+                  &ldquo;
+                </span>
+                <blockquote className="font-sans text-lg sm:text-xl text-foreground leading-relaxed mt-2">
+                  {t.quote}
+                </blockquote>
+                <figcaption className="flex flex-col items-center mt-8">
+                  <Image
+                    src={avatar(t.id)}
+                    alt=""
+                    width={56}
+                    height={56}
+                    className="grayscale object-cover w-14 h-14 border border-border-strong"
+                  />
+                  <span className="font-display font-black uppercase text-white text-xl mt-3">{t.name}</span>
+                  <span className="font-mono text-[11px] text-muted uppercase tracking-widest mt-1">
+                    {t.discipline} · {t.level} · {t.memberSince}
+                  </span>
+                </figcaption>
+              </figure>
             ))}
           </div>
-          <button
-            onClick={() => setManualPaused((p) => !p)}
-            aria-label={manualPaused ? 'Play testimonial autoplay' : 'Pause testimonial autoplay'}
-            className="font-mono text-[10px] text-muted hover:text-white uppercase tracking-widest cursor-pointer"
-          >
-            {manualPaused ? '▶ Play' : '❚❚ Pause'}
-          </button>
+
+          <div className="flex items-center justify-center gap-4 mt-6">
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              aria-label="Previous testimonial"
+              className="w-11 h-11 border border-border text-muted hover:text-white hover:border-white flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <Arrow dir="left" />
+            </button>
+
+            <div className="flex items-center gap-2">
+              {testimonials.map((t, i) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setActive(i)}
+                  aria-label={`Show testimonial from ${t.name}`}
+                  aria-current={i === active}
+                  className="h-11 flex items-center cursor-pointer"
+                >
+                  <span
+                    className={`block h-0.5 transition-all duration-300 ${i === active ? 'w-8 bg-white' : 'w-4 bg-border-strong'}`}
+                  />
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => go(1)}
+              aria-label="Next testimonial"
+              className="w-11 h-11 border border-border text-muted hover:text-white hover:border-white flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <Arrow dir="right" />
+            </button>
+          </div>
+
+          <div className="flex justify-center mt-3">
+            <button
+              type="button"
+              onClick={() => setManualPaused((p) => !p)}
+              aria-label={manualPaused ? 'Resume testimonial autoplay' : 'Pause testimonial autoplay'}
+              className="font-mono text-[10px] text-muted hover:text-white uppercase tracking-widest py-2 cursor-pointer"
+            >
+              {manualPaused ? '▶ Play' : '❚❚ Pause'}
+            </button>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

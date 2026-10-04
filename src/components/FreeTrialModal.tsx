@@ -6,14 +6,15 @@ import type { Discipline } from '@/data/gym';
 
 interface FreeTrialModalProps {
   onClose: () => void;
+  initialDiscipline?: Discipline;
 }
 
 const disciplines: Discipline[] = ['BJJ', 'Muay Thai', 'Wrestling', 'MMA Striking'];
 const HEADING_ID = 'trial-modal-heading';
 
-export default function FreeTrialModal({ onClose }: FreeTrialModalProps) {
-  const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
-  const [selectedDiscipline, setSelectedDiscipline] = useState<Discipline | null>(null);
+export default function FreeTrialModal({ onClose, initialDiscipline }: FreeTrialModalProps) {
+  const [step, setStep] = useState<1 | 2 | 3 | 4>(initialDiscipline ? 2 : 1);
+  const [selectedDiscipline, setSelectedDiscipline] = useState<Discipline | null>(initialDiscipline ?? null);
   const [selectedLevel, setSelectedLevel] = useState<string | null>(null);
   const [firstName, setFirstName] = useState('');
   const [phone, setPhone] = useState('');
@@ -70,14 +71,14 @@ export default function FreeTrialModal({ onClose }: FreeTrialModalProps) {
     <div
       ref={overlayRef}
       onClick={handleOverlayClick}
-      className="fixed inset-0 z-[100] flex items-start justify-center sm:items-center overflow-y-auto bg-black/80 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-100 flex items-end justify-center sm:items-center overflow-y-auto overscroll-contain bg-black/80 backdrop-blur-sm sm:p-4"
     >
       <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={HEADING_ID}
-        className="w-full max-w-lg bg-[#18181B] border border-[#27272A] shadow-2xl relative flex flex-col my-auto"
+        className="dropdown-in w-full max-w-lg bg-surface border-t sm:border border-border relative flex flex-col sm:my-auto max-h-[92svh] overflow-y-auto pb-[env(safe-area-inset-bottom)]"
       >
 
         {/* Card header strip */}
@@ -93,7 +94,7 @@ export default function FreeTrialModal({ onClose }: FreeTrialModalProps) {
             ref={closeButtonRef}
             onClick={onClose}
             aria-label="Close"
-            className="font-mono text-[#A1A1AA] hover:text-white text-xl leading-none transition-colors cursor-pointer"
+            className="font-mono text-[#A1A1AA] hover:text-white text-2xl leading-none transition-colors cursor-pointer w-10 h-10 -mr-2 flex items-center justify-center"
           >
             ×
           </button>
@@ -114,7 +115,7 @@ export default function FreeTrialModal({ onClose }: FreeTrialModalProps) {
         )}
 
         {/* Card body */}
-        <div className="px-8 py-8">
+        <div className="px-6 py-8 sm:px-8">
 
           {/* Step 1 — Discipline */}
           {step === 1 && (
@@ -168,7 +169,7 @@ export default function FreeTrialModal({ onClose }: FreeTrialModalProps) {
               </div>
               <button
                 onClick={() => setStep(1)}
-                className="font-mono text-[10px] text-[#A1A1AA] hover:text-white mt-5 transition-colors cursor-pointer uppercase tracking-widest"
+                className="font-mono text-[11px] text-[#A1A1AA] hover:text-white mt-5 py-2 transition-colors cursor-pointer uppercase tracking-widest"
               >
                 ← Back
               </button>
@@ -193,9 +194,10 @@ export default function FreeTrialModal({ onClose }: FreeTrialModalProps) {
                     id="trial-first-name"
                     type="text"
                     required
+                    autoComplete="given-name"
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
-                    className="w-full bg-[#09090B] border border-[#27272A] px-4 py-3 font-mono text-sm text-[#FAFAFA] focus-visible:border-[#EF4444] focus-visible:outline-2 focus-visible:outline-[#EF4444] focus-visible:outline-offset-1 transition-colors"
+                    className="w-full bg-[#09090B] border border-[#27272A] px-4 py-3 font-mono text-base text-[#FAFAFA] focus-visible:border-[#EF4444] focus-visible:outline-2 focus-visible:outline-[#EF4444] focus-visible:outline-offset-1 transition-colors"
                     placeholder="Your first name"
                   />
                 </div>
@@ -207,9 +209,11 @@ export default function FreeTrialModal({ onClose }: FreeTrialModalProps) {
                     id="trial-phone"
                     type="tel"
                     required
+                    inputMode="tel"
+                    autoComplete="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full bg-[#09090B] border border-[#27272A] px-4 py-3 font-mono text-sm text-[#FAFAFA] focus-visible:border-[#EF4444] focus-visible:outline-2 focus-visible:outline-[#EF4444] focus-visible:outline-offset-1 transition-colors"
+                    className="w-full bg-[#09090B] border border-[#27272A] px-4 py-3 font-mono text-base text-[#FAFAFA] focus-visible:border-[#EF4444] focus-visible:outline-2 focus-visible:outline-[#EF4444] focus-visible:outline-offset-1 transition-colors"
                     placeholder="+1 (555) 000-0000"
                   />
                 </div>
@@ -223,7 +227,7 @@ export default function FreeTrialModal({ onClose }: FreeTrialModalProps) {
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="font-mono text-[10px] text-[#A1A1AA] hover:text-white mt-4 transition-colors cursor-pointer uppercase tracking-widest block"
+                className="font-mono text-[11px] text-[#A1A1AA] hover:text-white mt-4 py-2 transition-colors cursor-pointer uppercase tracking-widest block mx-auto"
               >
                 ← Back
               </button>
@@ -260,7 +264,7 @@ export default function FreeTrialModal({ onClose }: FreeTrialModalProps) {
 
         {/* Card footer — discipline + level summary (steps 2-3 only) */}
         {step >= 2 && step <= 3 && (
-          <div className="flex items-center gap-3 border-t border-[#27272A] px-8 py-4">
+          <div className="flex flex-wrap items-center gap-3 border-t border-[#27272A] px-6 sm:px-8 py-4">
             {selectedDiscipline && (
               <span className="font-mono text-[10px] uppercase tracking-widest text-[#EF4444]">
                 {selectedDiscipline}

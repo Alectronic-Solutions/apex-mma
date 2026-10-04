@@ -1,85 +1,77 @@
 import type { MembershipPlan } from '@/data/gym';
 import TrialTrigger from './TrialTrigger';
 import ScrollReveal from './ScrollReveal';
+import SectionHeader from './SectionHeader';
 
 interface MembershipProps {
   plans: MembershipPlan[];
 }
 
-const tierAccent: Record<string, string> = {
-  trial: 'border-t-2 border-t-border',
-  single: 'border-t-2 border-t-[#52525B]',
-  unlimited: 'border-t-2 border-t-[#EF4444]',
-};
-
 export default function Membership({ plans }: MembershipProps) {
   return (
-    <ScrollReveal className="py-24 px-6 md:px-12 lg:px-24">
-      <div className="max-w-screen-2xl mx-auto">
+    <ScrollReveal className="py-20 md:py-28 px-5 sm:px-8 lg:px-12 bg-surface/40 border-y border-border">
+      <div className="max-w-6xl mx-auto">
         <div className="reveal-item">
-          <p className="font-mono text-xs text-muted uppercase tracking-widest mb-2">Membership</p>
-          <h2 className="font-display font-black uppercase text-white mb-12"
-            style={{ fontSize: 'clamp(2rem, 6vw, 4rem)' }}
-          >
-            Join the Gym
-          </h2>
+          <SectionHeader
+            eyebrow="Membership"
+            title="Join the Gym"
+            intro="Month-to-month. No lock-in contracts, no joining fee. Start with a free class."
+          />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-[#27272A]">
+        <ul className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border border border-border items-stretch">
           {plans.map((plan, i) => (
-            <div
+            <li
               key={plan.tier}
-              className={[
-                'reveal-item flex flex-col p-8 transition-colors duration-200',
-                tierAccent[plan.tier] ?? '',
-                plan.highlighted
-                  ? 'bg-[#1C0A0A] ring-1 ring-accent'
-                  : 'bg-surface hover:bg-[#1F1F23]',
-              ].join(' ')}
+              className={`reveal-item relative flex flex-col items-center text-center px-6 py-10 md:px-8 ${
+                plan.highlighted ? 'bg-[#1C0A0A] outline outline-accent -outline-offset-1 z-10' : 'bg-surface'
+              }`}
               style={{ transitionDelay: `${i * 120}ms` }}
             >
-              {plan.highlighted ? (
-                <p className="font-mono text-xs text-[#EF4444] uppercase tracking-widest mb-4">
-                  Most Popular
-                </p>
-              ) : (
-                <p className="font-mono text-xs text-transparent uppercase tracking-widest mb-4 select-none">
-                  &nbsp;
-                </p>
-              )}
+              <p
+                className={`font-mono text-[11px] uppercase tracking-[0.25em] h-4 ${
+                  plan.highlighted ? 'text-accent' : 'text-muted'
+                }`}
+              >
+                {plan.highlighted ? 'Most Popular' : plan.tier === 'trial' ? 'Start Here' : 'Focused'}
+              </p>
 
-              <h3 className="font-display font-black uppercase text-white text-2xl">
-                {plan.name}
-              </h3>
+              <h3 className="font-display font-black uppercase text-white text-3xl leading-none mt-4">{plan.name}</h3>
 
-              <div className="mt-4 flex items-end gap-1.5">
-                <span className="font-mono text-white leading-none" style={{ fontSize: 'clamp(2rem, 4vw, 3rem)' }}>
+              <div className="mt-6 flex items-baseline justify-center gap-1.5">
+                <span
+                  className="font-display font-black text-white leading-none tabular-nums"
+                  style={{ fontSize: 'clamp(3rem, 6vw, 4rem)' }}
+                >
                   {plan.price}
                 </span>
-                <span className="font-mono text-sm text-[#71717A] mb-1">{plan.period}</span>
+                <span className="font-mono text-sm text-subtle">{plan.period}</span>
               </div>
 
-              <div className="mt-6 mb-8 border-t border-border" />
+              <div className="w-full h-px bg-border my-8" />
 
               <ul className="space-y-3 flex-1">
                 {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-3">
-                    <span className="font-mono text-[#EF4444] text-sm leading-snug mt-0.5 shrink-0">✓</span>
-                    <span className="font-mono text-sm text-white/75 leading-snug">{feature}</span>
+                  <li key={feature} className="font-mono text-sm text-white/80 leading-snug">
+                    {feature}
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-8">
-                {plan.tier === 'trial' ? (
-                  <TrialTrigger variant="nav" label={plan.cta} />
-                ) : (
-                  <TrialTrigger variant="hero" label={plan.cta} />
-                )}
+              <div className="mt-10 w-full">
+                <TrialTrigger
+                  variant={plan.highlighted ? 'hero' : 'outline'}
+                  label={plan.cta}
+                  fullWidth
+                />
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
+
+        <p className="reveal-item font-mono text-[11px] text-muted uppercase tracking-widest text-center mt-8" style={{ transitionDelay: '360ms' }}>
+          Family, student and first-responder rates available at the front desk.
+        </p>
       </div>
     </ScrollReveal>
   );

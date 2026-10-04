@@ -3,56 +3,32 @@ interface ApexLogoProps {
   showWordmark?: boolean;
 }
 
+// Lightning bolt fitted to a 24x40 viewBox.
+const BOLT_PATH = 'M16 2 L8 20 L14 20 L8 38 L22 16 L15 16 Z';
+
 export default function ApexLogo({ size = 32, showWordmark = true }: ApexLogoProps) {
-  const boltWidth = size * 0.6;
-  const totalWidth = showWordmark ? size * 4.8 : boltWidth;
-  const filterId = 'apex-glow';
-
-  // Lightning bolt path fitted to a viewBox of 24x40
-  // Top-right corner → jag left → center right → bottom-left corner
-  const boltPath = 'M16 2 L8 20 L14 20 L8 38 L22 16 L15 16 Z';
-
   return (
-    <svg
-      width={totalWidth}
-      height={size}
-      viewBox={`0 0 ${showWordmark ? 200 : 24} 40`}
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-label="Apex MMA"
-    >
-      <defs>
-        <filter id={filterId} x="-60%" y="-60%" width="220%" height="220%">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="blur" />
-          <feComposite in="blur" in2="SourceGraphic" operator="over" />
-        </filter>
-      </defs>
-
-      {/* Glow layer — blurred duplicate of bolt */}
-      <path
-        d={boltPath}
-        fill="rgba(250,250,250,0.35)"
-        filter={`url(#${filterId})`}
-      />
-
-      {/* Solid bolt */}
-      <path d={boltPath} fill="#FAFAFA" />
-
+    <span className="inline-flex items-center gap-2" aria-label="Apex MMA" role="img">
+      <svg
+        width={size * 0.6}
+        height={size}
+        viewBox="0 0 24 40"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        className="shrink-0 drop-shadow-[0_0_6px_rgba(250,250,250,0.35)]"
+      >
+        <path d={BOLT_PATH} fill="#FAFAFA" />
+      </svg>
       {showWordmark && (
-        <text
-          x="30"
-          y="30"
-          fontFamily="'Barlow Condensed', sans-serif"
-          fontWeight="900"
-          fontSize="26"
-          fill="#FAFAFA"
-          letterSpacing="-0.5"
-          textAnchor="start"
-          dominantBaseline="auto"
+        <span
+          aria-hidden="true"
+          className="font-display font-black uppercase text-foreground leading-none tracking-tight whitespace-nowrap"
+          style={{ fontSize: size * 0.72 }}
         >
-          APEX MMA
-        </text>
+          Apex MMA
+        </span>
       )}
-    </svg>
+    </span>
   );
 }

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Barlow_Condensed } from "next/font/google";
 import { coaches, faq, onboardingSteps } from "@/data/gym";
 import { SITE_URL } from "@/lib/seo";
@@ -23,6 +23,15 @@ const barlowCondensed = Barlow_Condensed({
 const title = "Apex MMA | Professional Martial Arts — Riverside, CA";
 const description =
   "BJJ, Muay Thai, Wrestling, and MMA Striking in Riverside, CA. Structured curriculum for all levels. No ego. Free trial class.";
+
+export const viewport: Viewport = {
+  themeColor: "#09090B",
+  colorScheme: "dark",
+  width: "device-width",
+  initialScale: 1,
+  // Lets env(safe-area-inset-*) work for the mobile menu and sticky action bar.
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -185,12 +194,6 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${barlowCondensed.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <head>
-        <link rel="preconnect" href="https://videos.pexels.com" />
-        <link rel="preconnect" href="https://images.unsplash.com" />
-        <link rel="dns-prefetch" href="https://videos.pexels.com" />
-        <link rel="dns-prefetch" href="https://images.unsplash.com" />
-      </head>
       <body className="min-h-full flex flex-col">
         <a
           href="#main"

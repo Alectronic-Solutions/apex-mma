@@ -1,21 +1,9 @@
-import Link from 'next/link';
 import ApexLogo from './ApexLogo';
 import BackToTopButton from './BackToTopButton';
+import TrialTrigger from './TrialTrigger';
+import { programs } from '@/data/gym';
+import { EMAIL, PHONE_DISPLAY, PHONE_HREF, asset, homeHref, navLinks } from '@/lib/site';
 
-const trainLinks = [
-  { label: 'Brazilian Jiu-Jitsu', href: '#schedule' },
-  { label: 'Muay Thai', href: '#schedule' },
-  { label: 'Wrestling', href: '#schedule' },
-  { label: 'MMA Striking', href: '#schedule' },
-];
-
-const navLinks = [
-  { label: 'Schedule', href: '#schedule' },
-  { label: 'Coaches', href: '#coaches' },
-  { label: 'Beginners Guide', href: '#beginners' },
-  { label: 'Membership', href: '#membership' },
-  { label: 'FAQ', href: '#faq' },
-];
 
 function InstagramIcon() {
   return (
@@ -44,109 +32,127 @@ function FacebookIcon() {
   );
 }
 
+const socials = [
+  { label: 'Instagram', icon: <InstagramIcon /> },
+  { label: 'YouTube', icon: <YoutubeIcon /> },
+  { label: 'Facebook', icon: <FacebookIcon /> },
+];
+
+const headingClass = 'font-mono text-[11px] text-white uppercase tracking-[0.25em] mb-5';
+const linkClass = 'font-mono text-sm text-muted hover:text-white transition-colors duration-200 inline-block py-1.5';
+
 export default function Footer() {
   return (
-    <footer className="bg-[#18181B] pt-16 pb-8 px-6 md:px-12 lg:px-24">
-      <div className="max-w-screen-2xl mx-auto">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-16">
+    // Extra bottom padding on mobile clears the sticky action bar.
+    <footer className="bg-surface border-t border-border pt-16 md:pt-20 pb-28 lg:pb-10 px-5 sm:px-8 lg:px-12">
+      <div className="max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] gap-12 sm:gap-10 mb-16 text-center sm:text-left">
           {/* Brand */}
-          <div>
-            <ApexLogo size={38} />
-            <p className="font-mono text-xs text-[#A1A1AA] mt-3 leading-relaxed">
-              Professional martial arts.<br />Riverside, CA.
+          <div className="flex flex-col items-center sm:items-start">
+            <a href={asset('/')} aria-label="Apex MMA — home">
+              <ApexLogo size={36} />
+            </a>
+            <p className="font-sans text-sm text-muted mt-5 leading-relaxed max-w-xs">
+              Brazilian Jiu-Jitsu, Muay Thai, Wrestling and MMA Striking in Riverside, California. Structured
+              curriculum for all levels.
             </p>
-            <div className="flex gap-4 mt-6">
-              <a href="#" aria-label="Instagram" className="text-[#A1A1AA] hover:text-accent transition-colors duration-200">
-                <InstagramIcon />
-              </a>
-              <a href="#" aria-label="YouTube" className="text-[#A1A1AA] hover:text-accent transition-colors duration-200">
-                <YoutubeIcon />
-              </a>
-              <a href="#" aria-label="Facebook" className="text-[#A1A1AA] hover:text-accent transition-colors duration-200">
-                <FacebookIcon />
-              </a>
+            <div className="flex gap-2 mt-6">
+              {socials.map((s) => (
+                <a
+                  key={s.label}
+                  href="#"
+                  aria-label={`Apex MMA on ${s.label}`}
+                  className="w-10 h-10 border border-border flex items-center justify-center text-muted hover:text-white hover:border-white transition-colors duration-200"
+                >
+                  {s.icon}
+                </a>
+              ))}
             </div>
           </div>
 
-          {/* Train */}
-          <div>
-            <p className="font-mono text-xs text-[#A1A1AA] uppercase tracking-widest mb-4 border-l-2 border-accent pl-3">Train</p>
-            <ul className="space-y-1">
-              {trainLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="font-mono text-sm text-[#A1A1AA] hover:text-white transition-colors duration-200 block py-1"
-                  >
-                    {link.label}
+          {/* Programs */}
+          <nav aria-label="Programs">
+            <p className={headingClass}>Train</p>
+            <ul>
+              {programs.map((p) => (
+                <li key={p.id}>
+                  <a href={homeHref(`program-${p.id}`)} className={linkClass}>
+                    {p.name}
                   </a>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {/* Navigate */}
-          <div>
-            <p className="font-mono text-xs text-[#A1A1AA] uppercase tracking-widest mb-4 border-l-2 border-accent pl-3">Navigate</p>
-            <ul className="space-y-1">
+          <nav aria-label="Footer">
+            <p className={headingClass}>Navigate</p>
+            <ul>
+              <li>
+                <a href={homeHref('beginners')} className={linkClass}>
+                  First Class Guide
+                </a>
+              </li>
               {navLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="font-mono text-sm text-[#A1A1AA] hover:text-white transition-colors duration-200 block py-1"
-                  >
+                <li key={link.id}>
+                  <a href={homeHref(link.id)} className={linkClass}>
                     {link.label}
                   </a>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {/* Contact */}
           <div>
-            <p className="font-mono text-xs text-[#A1A1AA] uppercase tracking-widest mb-4 border-l-2 border-accent pl-3">Contact</p>
-            <p className="font-mono text-sm text-[#A1A1AA] py-1">+1 (951) 555-0147</p>
-            <p className="font-mono text-sm text-[#A1A1AA] py-1">info@apexmma.com</p>
-            <a
-              href="#schedule"
-              className="font-mono text-sm text-[#EF4444] hover:underline block py-1 mt-2"
-            >
-              Book a trial
-            </a>
+            <p className={headingClass}>Visit</p>
+            <address className="not-italic font-mono text-sm text-muted leading-relaxed">
+              47 Industrial Avenue, Unit 4
+              <br />
+              Riverside, CA 92501
+            </address>
+            <ul className="mt-3">
+              <li>
+                <a href={PHONE_HREF} className={linkClass}>
+                  {PHONE_DISPLAY}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${EMAIL}`} className={linkClass}>
+                  {EMAIL}
+                </a>
+              </li>
+            </ul>
+            <div className="mt-5">
+              <TrialTrigger variant="nav" label="Book a Free Trial" />
+            </div>
           </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="border-t border-[#27272A] pt-8">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-center md:text-left">
-            {/* Left: copyright */}
-            <p className="font-mono text-xs text-muted">
-              &copy; 2026 Apex MMA. All rights reserved.
-            </p>
+        <div className="border-t border-border pt-8 flex flex-col lg:flex-row items-center lg:justify-between gap-5 text-center">
+          <p className="font-mono text-xs text-muted">&copy; {new Date().getFullYear()} Apex MMA. All rights reserved.</p>
 
-            {/* Center: designer credit */}
-            <p className="font-mono text-xs text-[#52525B]">
-              Designed by{' '}
-              <a
-                href="https://alectronicsolutions.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted hover:text-white transition-colors duration-200"
-              >
-                Alectronic Solutions
-              </a>
-            </p>
+          <p className="font-mono text-xs text-subtle">
+            Designed by{' '}
+            <a
+              href="https://alectronicsolutions.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted hover:text-white transition-colors duration-200"
+            >
+              Alectronic Solutions
+            </a>
+          </p>
 
-            {/* Right: policy links + back to top */}
-            <div className="flex items-center justify-center md:justify-end gap-6">
-              <Link href="/privacy" className="font-mono text-xs text-muted hover:text-white transition-colors duration-200">
-                Privacy Policy
-              </Link>
-              <Link href="/terms" className="font-mono text-xs text-muted hover:text-white transition-colors duration-200">
-                Terms of Use
-              </Link>
-              <BackToTopButton />
-            </div>
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            <a href={asset('/privacy/')} className="font-mono text-xs text-muted hover:text-white transition-colors duration-200 py-1">
+              Privacy Policy
+            </a>
+            <a href={asset('/terms/')} className="font-mono text-xs text-muted hover:text-white transition-colors duration-200 py-1">
+              Terms of Use
+            </a>
+            <BackToTopButton />
           </div>
         </div>
       </div>
