@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Barlow_Condensed } from "next/font/google";
-import { coaches, faq, onboardingSteps } from "@/data/gym";
 import { SITE_URL } from "@/lib/seo";
+import DemoNotice from "./DemoNotice";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -48,6 +48,8 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  // Fictional business: keep it out of search (see DemoNotice).
+  robots: { index: false, follow: false },
   openGraph: {
     title,
     description: "Professional martial arts training in Riverside, CA.",
@@ -62,126 +64,6 @@ export const metadata: Metadata = {
     description: "Professional martial arts training in Riverside, CA.",
   },
 };
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": ["ExerciseGym", "SportsActivityLocation"],
-  name: "Apex MMA",
-  url: SITE_URL,
-  image: `${SITE_URL}/opengraph-image`,
-  priceRange: "$0 - $199",
-  telephone: "+19515550147",
-  email: "info@apexmma.com",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "47 Industrial Avenue, Unit 4",
-    addressLocality: "Riverside",
-    addressRegion: "CA",
-    postalCode: "92501",
-    addressCountry: "US",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: 33.9806,
-    longitude: -117.3755,
-  },
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      opens: "06:00",
-      closes: "21:00",
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Saturday"],
-      opens: "09:00",
-      closes: "15:30",
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Sunday"],
-      opens: "10:00",
-      closes: "15:30",
-    },
-  ],
-  amenityFeature: [
-    { "@type": "LocationFeatureSpecification", name: "Parking", value: true },
-    {
-      "@type": "LocationFeatureSpecification",
-      name: "Changing Rooms",
-      value: true,
-    },
-    { "@type": "LocationFeatureSpecification", name: "Showers", value: true },
-    {
-      "@type": "LocationFeatureSpecification",
-      name: "Air Conditioning",
-      value: true,
-    },
-  ],
-  sport: [
-    "Brazilian Jiu-Jitsu",
-    "Muay Thai",
-    "Wrestling",
-    "Mixed Martial Arts",
-  ],
-  offers: {
-    "@type": "Offer",
-    name: "Free Trial Class",
-    price: "0.00",
-    priceCurrency: "USD",
-    availability: "https://schema.org/InStock",
-    description:
-      "One free Fundamentals class for new members. No credit card required.",
-  },
-};
-
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faq.map((item) => ({
-    "@type": "Question",
-    name: item.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: item.answer,
-    },
-  })),
-};
-
-const coachesJsonLd = coaches.map((coach) => ({
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: coach.name,
-  jobTitle: coach.role,
-  nationality: coach.nationality,
-  worksFor: {
-    "@type": "ExerciseGym",
-    name: "Apex MMA",
-    url: SITE_URL,
-  },
-  hasCredential: coach.credentials.map((credential) => ({
-    "@type": "EducationalOccupationalCredential",
-    name: credential,
-  })),
-  description: coach.bio,
-}));
-
-const howToJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "HowTo",
-  name: "What to Expect on Your First Class at Apex MMA",
-  description:
-    "The four-step process new students go through on their first visit to Apex MMA.",
-  step: onboardingSteps.map((step) => ({
-    "@type": "HowToStep",
-    position: Number(step.number),
-    name: step.title,
-    text: step.body,
-  })),
-};
-
-const structuredData = [jsonLd, faqJsonLd, ...coachesJsonLd, howToJsonLd];
 
 export default function RootLayout({
   children,
@@ -201,16 +83,8 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        {structuredData.map((data, i) => (
-          <script
-            key={i}
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify(data).replace(/</g, "\\u003c"),
-            }}
-          />
-        ))}
         {children}
+        <DemoNotice />
       </body>
     </html>
   );
