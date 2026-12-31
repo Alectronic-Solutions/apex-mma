@@ -106,6 +106,7 @@ export default function RootLayout({
             "--chat-font": "var(--font-geist-sans), system-ui, sans-serif",
             "--chat-head-font": "var(--font-geist-sans), system-ui, sans-serif",
             "--chat-lift": "4.6rem",
+            "--chat-lift-tablet": "4.2rem",
           }}
         />
       </body>
