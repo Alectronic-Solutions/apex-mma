@@ -108,8 +108,9 @@ body {
 /* ── The cage (src/components/CageWeek.tsx) ───────────── */
 
 .cage-section {
-  --w: 290px;
-  --h: 250px;
+  --w: 300px;
+  --h: 300px;
+  --eye: 410px; /* how far the camera sits above the middle of a side */
   --r: calc(var(--w) * 1.2071); /* centre to side of an octagon */
   height: calc(100svh + 190svh);
 }
@@ -122,12 +123,12 @@ body {
   display: grid;
   grid-template-rows: auto 1fr auto;
   padding-top: 5.25rem;
-  background: radial-gradient(90% 55% at 50% 62%, #2C2C31 0%, #09090B 100%);
+  background: #09090B;
 }
 .cage-view {
   position: relative;
   perspective: 1300px;
-  perspective-origin: 50% -10%;
+  perspective-origin: 50% calc(56% - var(--eye));
 }
 .cage-ring {
   position: absolute;
@@ -144,50 +145,24 @@ body {
   inset: 0;
   transform-style: preserve-3d;
 }
-.cage-fence {
-  position: absolute;
-  inset: 0;
-  border-block: 7px solid #FAFAFA;
-  border-bottom-width: 16px;
-  background:
-    repeating-linear-gradient(45deg, rgb(250 250 250 / 0.2) 0 1.5px, transparent 1.5px 15px),
-    repeating-linear-gradient(-45deg, rgb(250 250 250 / 0.2) 0 1.5px, transparent 1.5px 15px);
-}
-.cage-post {
-  position: absolute;
-  left: -8px;
-  top: -12px;
-  bottom: 0;
-  width: 16px;
-  background: linear-gradient(90deg, #52525B, #FAFAFA 45%, #71717A);
-  transform: rotateY(-22.5deg);
-}
-.cage-floor {
+/* The picture was made with this exact camera and scale, so its size is fixed in pixels. */
+.cage-view .cage-picture {
   position: absolute;
   left: 50%;
-  top: 100%;
-  width: calc(var(--r) * 2);
-  height: calc(var(--r) * 2);
-  margin: calc(var(--r) * -1) 0 0 calc(var(--r) * -1);
-  clip-path: polygon(29.3% 0, 70.7% 0, 100% 29.3%, 100% 70.7%, 70.7% 100%, 29.3% 100%, 0 70.7%, 0 29.3%);
-  display: grid;
-  place-items: center;
-  background:
-    radial-gradient(circle, transparent 27%, #9F9F9A 27.3% 28.2%, transparent 28.5%),
-    #DAD9D4;
-  color: #18181B;
-  font: 900 calc(var(--w) * 0.36) / 1 var(--font-big-shoulders), Impact, sans-serif;
-  text-transform: uppercase;
-  transform: rotateX(90deg);
+  top: calc(56% - 25px);
+  width: 640px;
+  transform: translate(-50%, -50%);
+  mask-image: linear-gradient(90deg, #0000, #000 14% 86%, #0000), linear-gradient(#0000, #000 14% 82%, #0000);
+  mask-composite: intersect;
 }
 .cage-banner {
   position: absolute;
-  left: 7%;
-  right: 7%;
-  bottom: 26px;
-  min-height: 74%;
+  left: 5%;
+  right: 5%;
+  bottom: 22px;
+  height: 236px;
   padding: 0.9rem 1rem;
-  background: #F4F3EF;
+  background: rgb(244 243 239 / 0.5); /* the vinyl underneath is part of the picture */
   color: #09090B;
   backface-visibility: hidden;
 }
@@ -233,8 +208,9 @@ body {
 .cage-day[aria-pressed='true'] { color: #fff; font-weight: 700; border-color: #fff; }
 
 @media (min-width: 700px) {
-  .cage-section { --w: 440px; --h: 310px; }
-  .cage-banner { padding: 1.1rem 1.4rem; }
+  .cage-section { --w: 440px; --h: 310px; --eye: 450px; }
+  .cage-view .cage-picture { top: calc(56% - 45px); width: 2000px; }
+  .cage-banner { left: 7%; right: 7%; bottom: 26px; height: 74%; padding: 1.1rem 1.4rem; }
   .cage-banner h2 { font-size: 2.6rem; }
   .cage-banner li { grid-template-columns: 6rem 1fr auto; font-size: 1rem; padding-block: 0.38rem; }
   .cage-banner time { font-size: 0.95rem; grid-row: auto; }
@@ -314,3 +290,9 @@ body {
   html { scroll-behavior: auto; }
   .dropdown-in { animation: none; }
 }
+
+/* Rendered 3D scenes: the canvas sits exactly over the first picture and replaces it once a frame is drawn. */
+.scene-frames { position: relative; pointer-events: none; }
+.scene-frames img, .scene-frames canvas { display: block; width: 100%; height: auto; }
+.scene-frames canvas { position: absolute; inset: 0; }
+.scene-frames:has(canvas[data-on]) img { visibility: hidden; }

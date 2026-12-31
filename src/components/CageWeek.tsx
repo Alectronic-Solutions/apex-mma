@@ -3,16 +3,19 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { schedule, type DayOfWeek } from '@/data/gym';
 import { clock } from '@/lib/time';
+import { SceneFrames, type SceneHandle } from './SceneFrames';
 import TrialTrigger from './TrialTrigger';
 
 // The opening: an eight-sided cage. Seven sides carry the week's classes, the
 // eighth is the free first class. Scrolling walks you around the outside, one
-// side at a time, starting at today. Everything is HTML turned with CSS
-// transforms, so there is no 3D library to load.
+// side at a time, starting at today. The cage and the gym are rendered pictures
+// (public/scenes/cage); the panels are HTML held in the same perspective.
 
 const DAYS: DayOfWeek[] = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const SIDES = 8;
 const TRIAL = 7;
+/** Pictures for the turn from one side to the next. All sides look alike, so they repeat. */
+const SHOTS = 24;
 
 /** Dwell on each side, then swing to the next. */
 function dwell(x: number) {
@@ -24,11 +27,16 @@ function dwell(x: number) {
 export default function CageWeek() {
   const sectionRef = useRef<HTMLElement>(null);
   const ringRef = useRef<HTMLOListElement>(null);
+  const cageRef = useRef<SceneHandle>(null);
   const startRef = useRef(0);
   const [today, setToday] = useState<number | null>(null);
   const [front, setFront] = useState(0);
 
-  const turnTo = useCallback((side: number) => {
+  const turnTo = useCallback((to: number) => {
+    // Panels and picture move in the same steps, so the words never slide on the vinyl.
+    const shot = Math.round(to * SHOTS);
+    const side = shot / SHOTS;
+    cageRef.current?.to(shot, true);
     if (ringRef.current) ringRef.current.style.transform = `translateZ(calc(var(--r) * -1)) rotateY(${-45 * side}deg)`;
     setFront(((Math.round(side) % SIDES) + SIDES) % SIDES);
   }, []);
@@ -87,11 +95,10 @@ export default function CageWeek() {
         </div>
 
         <div className="cage-view">
+          <SceneFrames handle={cageRef} dir="cage" count={SHOTS} phoneStep={1} wrap width={1800} height={936} phone="(max-width: 699px)" className="cage-picture" />
           <ol ref={ringRef} className="cage-ring" style={{ transform: 'translateZ(calc(var(--r) * -1))' }}>
             {Array.from({ length: SIDES }, (_, side) => (
               <li key={side} className="cage-side" style={{ transform: `rotateY(${side * 45}deg) translateZ(var(--r))` }}>
-                <span aria-hidden className="cage-fence" />
-                <span aria-hidden className="cage-post" />
                 {side === TRIAL ? (
                   <div className="cage-banner cage-banner-trial">
                     <h2>Your first class</h2>
@@ -120,9 +127,6 @@ export default function CageWeek() {
                 )}
               </li>
             ))}
-            <li aria-hidden className="cage-floor">
-              <span>Apex</span>
-            </li>
           </ol>
         </div>
 
