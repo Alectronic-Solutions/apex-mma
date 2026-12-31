@@ -108,7 +108,7 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
                   />
                   <span className="font-display font-black uppercase text-white text-xl mt-3">{t.name}</span>
                   <span className="font-mono text-[11px] text-muted uppercase tracking-widest mt-1">
-                    {t.discipline} · {t.level} · {t.memberSince}
+                    Sample quote, {t.discipline} {t.level}
                   </span>
                 </figcaption>
               </figure>
