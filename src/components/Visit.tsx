@@ -26,14 +26,6 @@ export default function Visit({ location, features }: { location: GymLocation; f
               </div>
             ))}
           </dl>
-          <a
-            href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex min-h-12 items-center border border-border-strong px-6 font-semibold hover:border-white"
-          >
-            Get directions
-          </a>
         </div>
         <div id="facility" className="scroll-mt-20">
           <h3 className="font-display text-4xl font-black uppercase leading-none">What&rsquo;s inside</h3>

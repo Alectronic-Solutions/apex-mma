@@ -25,7 +25,7 @@ const sections = [
   {
     title: 'Acceptance of Terms',
     content: [
-      'These Terms of Use govern your access to the apexmma.com website and your participation in classes, programs, and events offered by Apex MMA at 47 Industrial Avenue, Unit 4, Riverside, CA 92501.',
+      'These Terms of Use govern your access to the apexmma.example website and your participation in classes, programs, and events offered by Apex MMA at 47 Industrial Avenue, Unit 4, Riverside, CA 92501.',
       'By using this website, booking a free trial, or enrolling as a member, you agree to these terms in full. If you do not agree, please do not use our site or services.',
     ],
   },
@@ -35,7 +35,7 @@ const sections = [
       'Memberships at Apex MMA are offered on a month-to-month basis unless otherwise stated in a written agreement.',
     ],
     list: [
-      'Cancellations require 30 days written notice sent to info@apexmma.com or delivered in person at the front desk.',
+      'Cancellations require 30 days written notice sent to info@apexmma.example or delivered in person at the front desk.',
       'Membership fees are non-refundable for any month in which classes have already been attended.',
       'We reserve the right to suspend or terminate a membership for violation of our Code of Conduct (see below).',
       'Schedule changes, instructor substitutions, and class cancellations may occur without prior notice. We will make reasonable efforts to notify affected members.',
@@ -123,7 +123,7 @@ const sections = [
       'If you have questions about these Terms of Use, please contact us:',
     ],
     list: [
-      'Email: info@apexmma.com',
+      'Email: info@apexmma.example',
       'Phone: (951) 555-0147',
       'Address: 47 Industrial Avenue, Unit 4, Riverside, CA 92501',
     ],

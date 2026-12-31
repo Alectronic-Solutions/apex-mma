@@ -353,7 +353,7 @@ export const location: GymLocation = {
   postalCode: '92501',
   country: 'US',
   phone: '(951) 555-0147',
-  email: 'info@apexmma.com',
+  email: 'info@apexmma.example',
   lat: 33.9806,
   lng: -117.3755,
   parkingSpaces: 20,

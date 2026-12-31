@@ -25,7 +25,7 @@ const sections = [
   {
     title: 'Introduction',
     content: [
-      'Apex MMA ("we," "our," or "us") operates the apexmma.com website and provides martial arts training services at 47 Industrial Avenue, Unit 4, Riverside, CA 92501. This Privacy Policy explains how we collect, use, share, and protect personal information when you visit our website or become a member.',
+      'Apex MMA ("we," "our," or "us") operates the apexmma.example website and provides martial arts training services at 47 Industrial Avenue, Unit 4, Riverside, CA 92501. This Privacy Policy explains how we collect, use, share, and protect personal information when you visit our website or become a member.',
       'By using our website or enrolling in classes, you agree to the practices described in this policy.',
     ],
   },
@@ -83,7 +83,7 @@ const sections = [
   {
     title: 'Your Rights',
     content: [
-      'Depending on your location, you may have the right to access, correct, or request deletion of your personal information. To exercise any of these rights, contact us at info@apexmma.com or (951) 555-0147.',
+      'Depending on your location, you may have the right to access, correct, or request deletion of your personal information. To exercise any of these rights, contact us at info@apexmma.example or (951) 555-0147.',
       'We will respond to verified requests within 30 days. We may need to verify your identity before processing a request.',
     ],
   },
@@ -113,7 +113,7 @@ const sections = [
       'If you have questions or concerns about this Privacy Policy, please contact us:',
     ],
     list: [
-      'Email: info@apexmma.com',
+      'Email: info@apexmma.example',
       'Phone: (951) 555-0147',
       'Address: 47 Industrial Avenue, Unit 4, Riverside, CA 92501',
     ],
