@@ -84,10 +84,8 @@ export default function FreeTrialModal({ onClose, initialDiscipline }: FreeTrial
         {/* Card header strip */}
         <div className="flex items-center justify-between border-b border-[#27272A] px-6 py-4">
           <div className="flex items-center gap-3">
-            {/* Crimson accent bar */}
-            <span className="block w-1 h-5 bg-[#EF4444]" />
-            <span className="text-xs text-[#A1A1AA]">
-              Free Trial Class
+            <span className="text-sm text-[#A1A1AA]">
+              Free trial class
             </span>
           </div>
           <button
