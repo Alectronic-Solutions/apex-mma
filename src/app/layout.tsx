@@ -94,7 +94,7 @@ export default function RootLayout({
           greeting="Hey. Never trained before, or looking for a class time? Ask me either way."
           starters={["I've never trained. Where do I start?", "What's on tonight?", "How much is a membership?"]}
           base={BASE_PATH}
-          pages={{ "/#schedule": "the timetable", "/#membership": "the membership prices", "/#location": "the address and hours" }}
+          pages={{ "/#schedule": "the timetable", "/#membership": "the membership prices", "/#beginners": "the first class guide", "/#location": "the address and hours" }}
           theme={{
             "--chat-main": "#FAFAFA",
             "--chat-on-main": "#09090B",
