@@ -134,10 +134,10 @@ export default function TermsPage() {
   return (
     <>
     <Navigation onHome={false} />
-    <main className="min-h-screen bg-background text-foreground pt-16">
+    <main id="main" className="min-h-screen bg-background text-foreground pt-16">
       <section className="pt-20 pb-16 md:pt-28 px-5 sm:px-8 border-b border-border">
         <div className="max-w-3xl mx-auto flex flex-col items-center text-center">
-          <nav aria-label="Breadcrumb" className="font-mono text-[11px] text-muted uppercase tracking-[0.25em] mb-5">
+          <nav aria-label="Breadcrumb" className="text-sm text-muted mb-5">
             <a href={asset('/')} className="hover:text-white transition-colors">Home</a>
             <span className="mx-2" aria-hidden="true">/</span>
             <span className="text-white">Legal</span>
@@ -149,7 +149,7 @@ export default function TermsPage() {
             Terms of Use
           </h1>
           <div className="mt-6 w-8 h-px bg-border-strong" />
-          <p className="font-mono text-xs text-muted mt-6">Effective Date: January 1, 2025</p>
+          <p className="text-xs text-muted mt-6">Effective Date: January 1, 2025</p>
         </div>
       </section>
 

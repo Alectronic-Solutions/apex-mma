@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Barlow_Condensed } from "next/font/google";
 import { SITE_URL } from "@/lib/seo";
+import { DemoChat } from "@/components/DemoChat";
+import { BASE_PATH } from "@/lib/seo";
 import DemoNotice from "./DemoNotice";
 import "./globals.css";
 
@@ -17,10 +19,10 @@ const geistMono = Geist_Mono({
 const barlowCondensed = Barlow_Condensed({
   variable: "--font-big-shoulders",
   subsets: ["latin"],
-  weight: ["600", "700", "800", "900"],
+  weight: ["700", "900"],
 });
 
-const title = "Apex MMA | Professional Martial Arts — Riverside, CA";
+const title = "Apex MMA | Professional Martial Arts in Riverside, CA";
 const description =
   "BJJ, Muay Thai, Wrestling, and MMA Striking in Riverside, CA. Structured curriculum for all levels. No ego. Free trial class.";
 
@@ -85,6 +87,27 @@ export default function RootLayout({
         </a>
         {children}
         <DemoNotice />
+        <DemoChat
+          site="apex-mma"
+          name="Apex MMA"
+          note="AI assistant for a fictional gym. It can make mistakes, and it cannot save your spot in a class."
+          greeting="Hey. Never trained before, or looking for a class time? Ask me either way."
+          starters={["I've never trained. Where do I start?", "What's on tonight?", "How much is a membership?"]}
+          base={BASE_PATH}
+          pages={{ "/#schedule": "the timetable", "/#membership": "the membership prices", "/#location": "the address and hours" }}
+          theme={{
+            "--chat-main": "#FAFAFA",
+            "--chat-on-main": "#09090B",
+            "--chat-paper": "#18181B",
+            "--chat-card": "#2A2A2F",
+            "--chat-ink": "#FAFAFA",
+            "--chat-line": "rgb(250 250 250 / 0.28)",
+            "--chat-radius": "2px",
+            "--chat-font": "var(--font-geist-sans), system-ui, sans-serif",
+            "--chat-head-font": "var(--font-geist-sans), system-ui, sans-serif",
+            "--chat-lift": "4.6rem",
+          }}
+        />
       </body>
     </html>
   );

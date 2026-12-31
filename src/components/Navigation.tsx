@@ -169,7 +169,7 @@ export default function Navigation({ onHome = true }: NavigationProps) {
   const solid = !onHome || scrolled || menuOpen;
 
   const desktopLinkClass = (id: string) =>
-    `relative font-mono text-xs uppercase tracking-widest transition-colors py-2 ${
+    `relative text-sm transition-colors py-2 ${
       activeId === id ? 'text-white' : 'text-muted hover:text-white'
     }`;
 
@@ -181,7 +181,7 @@ export default function Navigation({ onHome = true }: NavigationProps) {
         }`}
       >
         <div className="max-w-screen-2xl mx-auto h-full px-4 sm:px-6 lg:px-12 grid grid-cols-[1fr_auto_1fr] items-center">
-          {/* Left — call (mobile) / logo (desktop) */}
+          {/* Left: call (mobile) / logo (desktop) */}
           <div className="flex items-center justify-start">
             <a
               href={PHONE_HREF}
@@ -190,17 +190,17 @@ export default function Navigation({ onHome = true }: NavigationProps) {
             >
               <PhoneIcon />
             </a>
-            <SectionLink id="top" onHome={onHome} aria-label="Apex MMA — home" className="hidden lg:inline-flex">
+            <SectionLink id="top" onHome={onHome} aria-label="Apex MMA home" className="hidden lg:inline-flex">
               <ApexLogo size={30} />
             </SectionLink>
           </div>
 
-          {/* Center — logo (mobile) / nav (desktop) */}
+          {/* Center: logo (mobile) / nav (desktop) */}
           <div className="flex items-center justify-center">
             <SectionLink
               id="top"
               onHome={onHome}
-              aria-label="Apex MMA — home"
+              aria-label="Apex MMA home"
               className="lg:hidden inline-flex"
               onClick={(e) => goFromMenu(e, 'top')}
             >
@@ -241,7 +241,7 @@ export default function Navigation({ onHome = true }: NavigationProps) {
                               <span className="block font-display font-black uppercase text-lg text-white leading-tight group-hover:text-accent transition-colors">
                                 {p.name}
                               </span>
-                              <span className="block font-mono text-[11px] text-muted uppercase tracking-widest mt-1">
+                              <span className="block text-sm text-muted mt-1">
                                 {p.tagline}
                               </span>
                             </SectionLink>
@@ -252,10 +252,9 @@ export default function Navigation({ onHome = true }: NavigationProps) {
                         id="beginners"
                         onHome={onHome}
                         onClick={() => setProgramsOpen(false)}
-                        className="flex items-center justify-between gap-4 border-t border-border px-5 py-4 font-mono text-xs uppercase tracking-widest text-muted hover:text-white transition-colors"
+                        className="flex items-center justify-between gap-4 border-t border-border px-5 py-4 text-xs text-muted hover:text-white transition-colors"
                       >
                         <span>New here? What to expect on day one</span>
-                        <span aria-hidden="true">→</span>
                       </SectionLink>
                     </div>
                   </div>
@@ -282,7 +281,7 @@ export default function Navigation({ onHome = true }: NavigationProps) {
             </nav>
           </div>
 
-          {/* Right — menu toggle (mobile) / CTA (desktop) */}
+          {/* Right: menu toggle (mobile) / CTA (desktop) */}
           <div className="flex items-center justify-end">
             <div className="hidden lg:block">
               <TrialTrigger variant="nav" label="Claim Free Trial" />
@@ -312,7 +311,7 @@ export default function Navigation({ onHome = true }: NavigationProps) {
         </div>
       </header>
 
-      {/* Mobile dropdown — sibling of <header> because its backdrop-filter would trap fixed children. */}
+      {/* Mobile dropdown: sibling of <header> because its backdrop-filter would trap fixed children. */}
       {menuOpen && (
         <div className="lg:hidden fixed inset-x-0 top-16 bottom-0 z-40">
           <button
@@ -347,7 +346,7 @@ export default function Navigation({ onHome = true }: NavigationProps) {
                           id={`program-${p.id}`}
                           onHome={onHome}
                           onClick={(e) => goFromMenu(e, `program-${p.id}`)}
-                          className="block px-3 py-4 font-mono text-xs uppercase tracking-widest text-muted hover:text-white"
+                          className="block px-3 py-4 text-xs text-muted hover:text-white"
                         >
                           {p.discipline}
                         </SectionLink>
@@ -358,9 +357,9 @@ export default function Navigation({ onHome = true }: NavigationProps) {
                         id="beginners"
                         onHome={onHome}
                         onClick={(e) => goFromMenu(e, 'beginners')}
-                        className="block px-3 py-4 font-mono text-xs uppercase tracking-widest text-muted hover:text-white"
+                        className="block px-3 py-4 text-xs text-muted hover:text-white"
                       >
-                        New here? What to expect →
+                        New here? What to expect
                       </SectionLink>
                     </li>
                   </ul>
@@ -386,13 +385,13 @@ export default function Navigation({ onHome = true }: NavigationProps) {
               <TrialTrigger variant="hero" label="Claim Free Trial" fullWidth />
               <a
                 href={PHONE_HREF}
-                className="w-full inline-flex items-center justify-center gap-2 border border-border-strong py-3.5 font-mono text-sm uppercase tracking-widest text-white hover:border-white transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 border border-border-strong py-3.5 text-sm text-white hover:border-white transition-colors"
               >
                 <PhoneIcon />
                 {PHONE_DISPLAY}
               </a>
-              <p className="font-mono text-[11px] text-muted text-center uppercase tracking-widest mt-2">
-                Open 7 days · Mon–Fri 06:00–21:00
+              <p className="text-sm text-muted text-center mt-2">
+                Open seven days. Monday to Friday, 6 am to 9 pm.
               </p>
             </div>
           </nav>

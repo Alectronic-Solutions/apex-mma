@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const dynamic = "force-static";
-export const alt = "Apex MMA — Martial Arts in Riverside, CA";
+export const alt = "Apex MMA, Martial Arts in Riverside, CA";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -51,7 +51,7 @@ export default function Image() {
             textTransform: "uppercase",
           }}
         >
-          Brazilian Jiu-Jitsu · Muay Thai · Wrestling · MMA Striking
+          Brazilian Jiu-Jitsu, Muay Thai, Wrestling, MMA Striking
         </div>
         <div
           style={{
@@ -63,7 +63,7 @@ export default function Image() {
             textTransform: "uppercase",
           }}
         >
-          Riverside, CA — Free Trial Class
+          Riverside, CA. First class free.
         </div>
       </div>
     ),
