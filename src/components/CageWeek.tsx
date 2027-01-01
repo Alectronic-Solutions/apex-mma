@@ -3,43 +3,37 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { schedule, type DayOfWeek } from '@/data/gym';
 import { clock } from '@/lib/time';
-import { SceneFrames, type SceneHandle } from './SceneFrames';
+import type { Path } from '@/lib/photo-gl';
+import { PhotoScene, type PhotoHandle } from './PhotoScene';
 import TrialTrigger from './TrialTrigger';
 
-// The opening: an eight-sided cage. Seven sides carry the week's classes, the
-// eighth is the free first class. Scrolling walks you around the outside, one
-// side at a time, starting at today. The cage and the gym are rendered pictures
-// (public/scenes/cage); the panels are HTML held in the same perspective.
+// The opening: four real photos from the cage to the bags. Scrolling moves through
+// them and through the week, one day at a time, starting at today. The eighth stop
+// is the free first class.
 
 const DAYS: DayOfWeek[] = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const SIDES = 8;
 const TRIAL = 7;
-/** Pictures for the turn from one side to the next. All sides look alike, so they repeat. */
-const SHOTS = 24;
+const PHOTOS = 4;
 
-/** Dwell on each side, then swing to the next. */
+const camera: Path = (i, p) => {
+  const near = Math.min(1, Math.max(0, p * (PHOTOS - 1) - i + 0.5));
+  return { z: 0.3 * near, zoom: 1.02 + 0.1 * near, x: 0.03 * (near - 0.5) };
+};
+
+/** Hold on each photo, then dissolve to the next. */
 function dwell(x: number) {
   const whole = Math.floor(x);
-  const t = Math.min(1, Math.max(0, (x - whole - 0.3) / 0.4));
+  const t = Math.min(1, Math.max(0, (x - whole - 0.35) / 0.3));
   return whole + t * t * (3 - 2 * t);
 }
 
 export default function CageWeek() {
   const sectionRef = useRef<HTMLElement>(null);
-  const ringRef = useRef<HTMLOListElement>(null);
-  const cageRef = useRef<SceneHandle>(null);
+  const sceneRef = useRef<PhotoHandle>(null);
   const startRef = useRef(0);
   const [today, setToday] = useState<number | null>(null);
   const [front, setFront] = useState(0);
-
-  const turnTo = useCallback((to: number) => {
-    // Panels and picture move in the same steps, so the words never slide on the vinyl.
-    const shot = Math.round(to * SHOTS);
-    const side = shot / SHOTS;
-    cageRef.current?.to(shot, true);
-    if (ringRef.current) ringRef.current.style.transform = `translateZ(calc(var(--r) * -1)) rotateY(${-45 * side}deg)`;
-    setFront(((Math.round(side) % SIDES) + SIDES) % SIDES);
-  }, []);
 
   /** How far the page has scrolled through the section, in sides (0 to 7), or null when it does not scroll. */
   const travel = useCallback(() => {
@@ -54,11 +48,14 @@ export default function CageWeek() {
     startRef.current = now;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the visitor's weekday is only known in the browser
     setToday(now);
+    setFront(now);
     let frame = 0;
     const draw = () => {
       frame = 0;
       const t = travel();
-      turnTo(startRef.current + (t ? dwell(t.at * (SIDES - 1)) : 0));
+      if (!t) return;
+      setFront((startRef.current + Math.round(t.at * (SIDES - 1))) % SIDES);
+      sceneRef.current?.to(dwell(t.at * (PHOTOS - 1)), t.at);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(draw);
@@ -71,14 +68,13 @@ export default function CageWeek() {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, [travel, turnTo]);
+  }, [travel]);
 
   const pick = (side: number) => {
     const t = travel();
     const steps = (side - startRef.current + SIDES) % SIDES;
     if (!t || !sectionRef.current) {
-      startRef.current = side;
-      turnTo(side);
+      setFront(side);
       return;
     }
     const top = sectionRef.current.getBoundingClientRect().top + window.scrollY;
@@ -88,58 +84,53 @@ export default function CageWeek() {
   return (
     <section ref={sectionRef} id="top" className="cage-section" aria-label="This week at the gym">
       <div className="cage-stage">
-        <div className="relative z-10 px-5 text-center">
-          <h1 className="font-display font-black uppercase leading-[0.88] text-[clamp(2.9rem,7vw,6.6rem)]">
+        <PhotoScene handle={sceneRef} dir="gym" count={PHOTOS} path={camera} phone="(max-width: 699px)" atPhone={[0.5, 0.3]} className="cage-photo" />
+        <div className="wrap cage-layout">
+          <h1 className="font-display font-black uppercase leading-[0.88] text-[clamp(2.9rem,7.4vw,7.2rem)]">
             <span className="block">Open seven days.</span> <span className="block">First class free.</span>
           </h1>
-        </div>
 
-        <div className="cage-view">
-          <SceneFrames handle={cageRef} dir="cage" count={SHOTS} phoneStep={1} wrap width={1800} height={936} phone="(max-width: 699px)" className="cage-picture" />
-          <ol ref={ringRef} className="cage-ring" style={{ transform: 'translateZ(calc(var(--r) * -1))' }}>
-            {Array.from({ length: SIDES }, (_, side) => (
-              <li key={side} className="cage-side" style={{ transform: `rotateY(${side * 45}deg) translateZ(var(--r))` }}>
-                {side === TRIAL ? (
-                  <div className="cage-banner cage-banner-trial">
-                    <h2>Your first class</h2>
-                    <p>
-                      Any Fundamentals class, on us. Shorts and a t-shirt. Nobody spars on day one.
-                    </p>
-                  </div>
-                ) : (
-                  <div className="cage-banner">
-                    <h2>
-                      {DAYS[side]}
-                      {today === side && <span> (today)</span>}
-                    </h2>
-                    <ul>
-                      {schedule
-                        .filter((s) => s.day === DAYS[side])
-                        .map((s) => (
-                          <li key={s.id}>
-                            <time dateTime={s.startTime}>{clock(s.startTime)}</time>
-                            <span>{s.discipline}</span>
-                            <span>{s.classType}</span>
-                          </li>
-                        ))}
-                    </ul>
-                  </div>
-                )}
-              </li>
-            ))}
-          </ol>
-        </div>
-
-        <div className="cage-controls">
-          <div role="group" aria-label="Turn the cage to a day" className="flex justify-center">
-            {DAYS.map((d, i) => (
-              <button key={d} type="button" aria-pressed={front === i} onClick={() => pick(i)} className="cage-day">
-                <span className="sr-only">{d}</span>
-                <span aria-hidden>{d.slice(0, 3)}</span>
-              </button>
-            ))}
+          <div>
+            <ol className="cage-panels">
+              {Array.from({ length: SIDES }, (_, side) => (
+                <li key={side} data-front={front === side || undefined} className={side === TRIAL ? 'cage-banner cage-banner-trial' : 'cage-banner'}>
+                  {side === TRIAL ? (
+                    <>
+                      <h2>Your first class</h2>
+                      <p>Any Fundamentals class, on us. Shorts and a t-shirt. Nobody spars on day one.</p>
+                    </>
+                  ) : (
+                    <>
+                      <h2>
+                        {DAYS[side]}
+                        {today === side && <span> (today)</span>}
+                      </h2>
+                      <ul>
+                        {schedule
+                          .filter((s) => s.day === DAYS[side])
+                          .map((s) => (
+                            <li key={s.id}>
+                              <time dateTime={s.startTime}>{clock(s.startTime)}</time>
+                              <span>{s.discipline}</span>
+                              <span>{s.classType}</span>
+                            </li>
+                          ))}
+                      </ul>
+                    </>
+                  )}
+                </li>
+              ))}
+            </ol>
+            <div role="group" aria-label="Show a day" className="cage-days">
+              {DAYS.map((d, i) => (
+                <button key={d} type="button" aria-pressed={front === i} onClick={() => pick(i)} className="cage-day">
+                  <span className="sr-only">{d}</span>
+                  <span aria-hidden>{d.slice(0, 3)}</span>
+                </button>
+              ))}
+            </div>
+            <TrialTrigger variant="hero" fullWidth className="cage-trial mt-3" />
           </div>
-          <TrialTrigger variant="hero" />
         </div>
       </div>
     </section>

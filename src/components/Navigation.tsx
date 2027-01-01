@@ -175,8 +175,9 @@ export default function Navigation({ onHome = true }: NavigationProps) {
 
   return (
     <>
+      <div className="sticky top-0 z-50 h-0">
       <header
-        className={`fixed top-0 inset-x-0 z-50 h-16 transition-colors duration-300 ${
+        className={`absolute top-0 inset-x-0 h-16 transition-colors duration-300 ${
           solid ? 'bg-background/95 backdrop-blur-md border-b border-border' : 'bg-transparent border-b border-transparent'
         }`}
       >
@@ -289,7 +290,12 @@ export default function Navigation({ onHome = true }: NavigationProps) {
             <button
               ref={menuButtonRef}
               type="button"
-              onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
+              onClick={(e) => {
+                // The bars above the header may still be showing, so the menu starts at the header's real bottom edge.
+                document.documentElement.style.setProperty('--menu-top', `${e.currentTarget.closest('header')?.getBoundingClientRect().bottom ?? 0}px`);
+                if (menuOpen) closeMenu();
+                else setMenuOpen(true);
+              }}
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
@@ -310,10 +316,11 @@ export default function Navigation({ onHome = true }: NavigationProps) {
           </div>
         </div>
       </header>
+      </div>
 
       {/* Mobile dropdown: sibling of <header> because its backdrop-filter would trap fixed children. */}
       {menuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-16 bottom-0 z-40">
+        <div className="lg:hidden fixed inset-x-0 top-[var(--menu-top,4rem)] bottom-0 z-40">
           <button
             type="button"
             aria-label="Close menu"

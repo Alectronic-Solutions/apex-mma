@@ -98,6 +98,14 @@ export default function Footer() {
             >
               Alectronic Solutions
             </a>
+            . Gym photos:{' '}
+            {[['Bruno Bueno', 'brunogobofoto'], ['Julia Larson', 'julia-larson'], ['KoolShooters', 'koolshooters']].map(([name, user], i) => (
+              <span key={user}>
+                {i > 0 && ', '}
+                <a href={`https://www.pexels.com/@${user}/`} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors duration-200">{name}</a>
+              </span>
+            ))}
+            , Pexels
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
