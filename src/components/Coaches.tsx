@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import type { ClassSlot, Coach } from '@/data/gym';
 import { asset } from '@/lib/site';
+import css from './alive.module.css';
 
 /** The four coaches laid out like a tale of the tape, so each row lines up across all of them. */
 export default function Coaches({ coaches, slots }: { coaches: Coach[]; slots: ClassSlot[] }) {
@@ -12,8 +13,9 @@ export default function Coaches({ coaches, slots }: { coaches: Coach[]; slots: C
         {coaches.map((c) => {
           const classes = slots.filter((s) => s.instructorId === c.id);
           return (
-            <li key={c.id} className="tape-coach">
-              <div className="relative aspect-4/5 overflow-hidden">
+            <li key={c.id} className={`tape-coach ${css.coach}`}>
+              <div className="relative aspect-4/5 overflow-hidden bg-surface">
+                <div className={`${css.step} absolute inset-0`}>
                 <Image
                   src={asset(`/images/coach-${c.id}.webp`)}
                   alt={`${c.name}, ${c.role}`}
@@ -21,6 +23,7 @@ export default function Coaches({ coaches, slots }: { coaches: Coach[]; slots: C
                   sizes="(min-width: 1024px) 300px, 50vw"
                   className="object-cover object-[50%_25%] grayscale"
                 />
+                </div>
               </div>
               <div className="pt-4">
                 <h3 className="font-display text-3xl font-black uppercase leading-[0.95]">{c.name}</h3>

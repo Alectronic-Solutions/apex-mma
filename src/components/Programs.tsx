@@ -4,6 +4,7 @@ import Image from 'next/image';
 import type { Coach, Discipline, Program } from '@/data/gym';
 import { SCHEDULE_FILTER_EVENT, asset, scrollToElement } from '@/lib/site';
 import TrialTrigger from './TrialTrigger';
+import css from './alive.module.css';
 
 function showClasses(discipline: Discipline) {
   window.dispatchEvent(new CustomEvent<Discipline>(SCHEDULE_FILTER_EVENT, { detail: discipline }));
@@ -22,9 +23,10 @@ export default function Programs({ programs, coaches }: { programs: Program[]; c
           <li
             key={p.id}
             id={`program-${p.id}`}
-            className="grid gap-x-10 gap-y-5 border-b border-border py-7 md:grid-cols-[15rem_1fr_16rem] md:items-center lg:grid-cols-[20rem_1fr_17rem]"
+            className={`${css.row} grid gap-x-10 gap-y-5 border-b border-border py-7 md:grid-cols-[15rem_1fr_16rem] md:items-center lg:grid-cols-[20rem_1fr_17rem]`}
           >
             <div className="relative aspect-3/2 overflow-hidden">
+              <div className={css.pan}>
               <Image
                 src={asset(`/images/program-${p.id}.webp`)}
                 alt={`${p.name} training`}
@@ -32,6 +34,7 @@ export default function Programs({ programs, coaches }: { programs: Program[]; c
                 sizes="(min-width: 768px) 320px, 100vw"
                 className="object-cover grayscale"
               />
+              </div>
             </div>
             <div>
               <h3 className="font-display text-4xl font-black uppercase leading-none lg:text-5xl">{p.name}</h3>

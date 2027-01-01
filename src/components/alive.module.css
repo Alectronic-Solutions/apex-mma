@@ -1,0 +1,29 @@
+/* Movement below the opening. The wall timer runs down your first hour, the line beside it fills, and each pair
+   of coaches steps in from their corner. It all follows the scroll. Without scroll timelines, or with reduced
+   motion, everything is simply finished. */
+@property --left { syntax: '<integer>'; inherits: true; initial-value: 60; }
+.hour { timeline-scope: --hour; }
+.timer { --left: 60; display: inline-block; border: 1px solid #3f3f46; background: #09090b; padding: 1rem 1.5rem 0.9rem; font-family: var(--font-mono), monospace; font-weight: 700; font-size: clamp(4.5rem, 9vw, 8rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.timer::before { counter-reset: m var(--left); content: counter(m, decimal-leading-zero) ':00'; }
+.steps { view-timeline: --hour; position: relative; }
+.fill { position: absolute; left: -2px; top: 0; bottom: 0; width: 2px; background: #fff; transform-origin: top; }
+.pan { position: absolute; inset: 0 -9%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .timer { animation: run linear both; animation-timeline: --hour; animation-range: contain 0% cover 62%; }
+    .fill { animation: fall linear both; animation-timeline: --hour; animation-range: entry 45% cover 62%; }
+    .row { view-timeline: --row; }
+    .pan { animation: pan linear both; animation-timeline: --row; }
+    .row:nth-child(even) .pan { animation-direction: reverse; }
+    .coach { view-timeline: --coach; }
+    .step { animation: corner linear both; animation-timeline: --coach; animation-range: entry 5% cover 34%; }
+    .coach:nth-child(odd) .step { --from: -42%; }
+    .coach:nth-child(even) .step { --from: 42%; }
+  }
+  @supports not (animation-timeline: view()) { .timer { --left: 60; } }
+}
+@keyframes run { from { --left: 60; } to { --left: 0; } }
+@keyframes fall { from { transform: scaleY(0); } }
+@keyframes pan { from { transform: translateX(-7%); } to { transform: translateX(7%); } }
+@keyframes corner { from { transform: translateX(var(--from)); } }
