@@ -30,7 +30,7 @@ export default function MobileCtaBar() {
         >
           Call
         </a>
-        <TrialTrigger variant="hero" label="Claim Free Trial" fullWidth className="py-3.5! text-base!" />
+        <TrialTrigger variant="hero" label="Claim my free class" fullWidth className="py-3.5! text-base!" />
       </div>
     </div>
   );

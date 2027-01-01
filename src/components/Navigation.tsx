@@ -285,7 +285,7 @@ export default function Navigation({ onHome = true }: NavigationProps) {
           {/* Right: menu toggle (mobile) / CTA (desktop) */}
           <div className="flex items-center justify-end">
             <div className="hidden lg:block">
-              <TrialTrigger variant="nav" label="Claim Free Trial" />
+              <TrialTrigger variant="nav" label="Claim my free class" />
             </div>
             <button
               ref={menuButtonRef}
@@ -389,7 +389,7 @@ export default function Navigation({ onHome = true }: NavigationProps) {
             </ul>
 
             <div className="px-6 pt-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] flex flex-col gap-3">
-              <TrialTrigger variant="hero" label="Claim Free Trial" fullWidth />
+              <TrialTrigger variant="hero" label="Claim my free class" fullWidth />
               <a
                 href={PHONE_HREF}
                 className="w-full inline-flex items-center justify-center gap-2 border border-border-strong py-3.5 text-sm text-white hover:border-white transition-colors"

@@ -163,7 +163,7 @@ export const coaches: Coach[] = [
       'Coaches the takedown class twice a week',
       'Every class starts with stance and motion',
     ],
-    bio: 'Marcus wrestled at 74 kg through college. His coaching method is systematic: he breaks wrestling down into physics problems and rebuilds athletes from the ground up.',
+    bio: 'Marcus wrestled at 74 kg through college. He teaches one takedown at a time, and you drill it until you stop thinking about it.',
     nationality: 'American',
   },
   {
@@ -222,14 +222,14 @@ export const programs: Program[] = [
 ];
 
 export const features: GymFeature[] = [
-  { label: '3,500 sq ft mat space', detail: 'Climate-controlled, dedicated zones per discipline' },
+  { label: '3,500 sq ft mat space', detail: 'Heated and cooled, with separate areas for each style' },
   { label: 'Hospital-grade tatami', detail: 'Cleaned before every session.' },
   { label: 'Strength & conditioning', detail: 'Bags, weights, and cardio equipment on-site' },
   { label: 'Changing rooms & showers', detail: "Separate men's and women's facilities" },
   { label: 'First aid certified coaches', detail: 'On every mat, every session' },
   { label: 'Pro shop on-site', detail: 'Gi, gloves, wraps, mouthguards' },
   { label: 'No lock-in contracts', detail: 'Month-to-month. Book classes online 7 days ahead.' },
-  { label: 'Parking & spectator seating', detail: '20 dedicated spaces. Room for parents and supporters.' },
+  { label: 'Parking & spectator seating', detail: '20 spaces outside, and seats for parents and friends.' },
 ];
 
 export const membershipPlans: MembershipPlan[] = [

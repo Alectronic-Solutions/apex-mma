@@ -39,9 +39,9 @@ export default function Footer() {
             </ul>
           </nav>
 
-          {/* Navigate */}
+          {/* Pages */}
           <nav aria-label="Footer">
-            <p className={headingClass}>Navigate</p>
+            <p className={headingClass}>Pages</p>
             <ul>
               <li>
                 <a href={homeHref('beginners')} className={linkClass}>
@@ -79,7 +79,7 @@ export default function Footer() {
               </li>
             </ul>
             <div className="mt-5">
-              <TrialTrigger variant="nav" label="Book a Free Trial" />
+              <TrialTrigger variant="nav" label="Claim my free class" />
             </div>
           </div>
         </div>
@@ -99,10 +99,10 @@ export default function Footer() {
               Alectronic Solutions
             </a>
             . Gym photos:{' '}
-            {[['Bruno Bueno', 'brunogobofoto'], ['Julia Larson', 'julia-larson'], ['KoolShooters', 'koolshooters']].map(([name, user], i) => (
+            {[['Bruno Bueno', 'brunogobofoto'], ['Julia Larson', 'julia-larson'], ['KoolShooters', 'koolshooters'], ['Александр Романов', '12089103']].map(([name, user], i) => (
               <span key={user}>
                 {i > 0 && ', '}
-                <a href={`https://www.pexels.com/@${user}/`} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors duration-200">{name}</a>
+                <a href={/^\d+$/.test(user) ? `https://www.pexels.com/photo/${user}/` : `https://www.pexels.com/@${user}/`} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors duration-200">{name}</a>
               </span>
             ))}
             , Pexels
