@@ -144,11 +144,11 @@ body {
   transition: opacity 0.25s;
 }
 .cage-banner[data-front] { opacity: 1; z-index: 1; }
-.cage-banner h2 {
+.cage-banner h3 {
   font: 900 2.1rem / 0.95 var(--font-big-shoulders), Impact, sans-serif;
   text-transform: uppercase;
 }
-.cage-banner h2 span { text-transform: none; font-size: 1.3rem; }
+.cage-banner h3 span { text-transform: none; font-size: 1.3rem; }
 .cage-banner ul { margin-top: 0.5rem; }
 .cage-banner li {
   display: grid;
@@ -183,7 +183,7 @@ body {
   .cage-layout { flex-direction: row; align-items: flex-end; gap: 3rem; padding-bottom: 6rem; }
   .cage-layout > div { flex: 0 0 26rem; }
   .cage-banner { padding: 1.25rem 1.4rem; }
-  .cage-banner h2 { font-size: 2.6rem; }
+  .cage-banner h3 { font-size: 2.6rem; }
   .cage-banner li { grid-template-columns: 6rem 1fr auto; font-size: 1rem; padding-block: 0.42rem; }
   .cage-banner time { font-size: 0.95rem; }
 }

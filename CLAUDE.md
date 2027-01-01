@@ -27,3 +27,7 @@
 - **Banned Copy:** "Unleash your inner warrior", "Get in the best shape of your life", "Join the elite", "Crush your goals".
 - **Approved Tone:** Factual, welcoming to beginners, ego-free, technically precise. (e.g., "Structured curriculum for all levels.", "No ego on the mats.", "Clean, hospital-grade sanitized tatami.")
 - **Local SEO:** Inject JSON-LD schema for `ExerciseGym` and `SportsActivityLocation`, explicitly defining geo-coordinates, parking availability, martial arts styles taught, and free trial pricing structure ($0.00).
+
+## The opening video
+
+`src/components/OpeningVideo.tsx` plays `public/video/opening.mp4` (and `opening-p.mp4`, an upright cut for phones) behind the home page heading. The first frame is a plain picture (`opening.avif`), so the page is complete without the video. It loads after the page, pauses off screen, has a pause button, and never loads with reduced motion or data saver. Layout is in `opening.css` beside it. The scroll scene sits right below in a `.follow` wrapper that fades it in.

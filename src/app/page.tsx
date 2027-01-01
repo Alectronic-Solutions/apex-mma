@@ -1,5 +1,7 @@
 import Navigation from '@/components/Navigation';
 import CageWeek from '@/components/CageWeek';
+import { OpeningVideo } from '@/components/OpeningVideo';
+import TrialTrigger from '@/components/TrialTrigger';
 import Programs from '@/components/Programs';
 import ClassSchedule from '@/components/ClassSchedule';
 import FirstClass from '@/components/FirstClass';
@@ -16,7 +18,21 @@ export default function Home() {
     <>
       <Navigation />
       <main id="main">
-        <CageWeek />
+        <section id="top" className="opening" aria-labelledby="hero-heading">
+          <OpeningVideo />
+          <div className="wrap opening-words">
+            <h1 id="hero-heading" className="font-display text-[clamp(2.4rem,11.6vw,10.5rem)] font-black uppercase leading-[0.84]">
+              <span className="block">Open seven days.</span> <span className="block">First class free.</span>
+            </h1>
+            <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <TrialTrigger variant="hero" />
+              <p className="max-w-[38ch] text-lg leading-relaxed">Jiu-jitsu, Muay Thai, wrestling and MMA in Redfield. Most people who start here have never done any of it.</p>
+            </div>
+          </div>
+        </section>
+        <div className="follow">
+          <CageWeek />
+        </div>
         <section id="programs" aria-label="Programs">
           <Programs programs={programs} coaches={coaches} />
         </section>

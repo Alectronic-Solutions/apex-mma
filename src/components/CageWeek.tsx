@@ -7,7 +7,7 @@ import type { Path } from '@/lib/photo-gl';
 import { PhotoScene, type PhotoHandle } from './PhotoScene';
 import TrialTrigger from './TrialTrigger';
 
-// The opening: four real photos from the cage to the bags. Scrolling moves through
+// Under the opening film: four real photos from the cage to the bags. Scrolling moves through
 // them and through the week, one day at a time, starting at today. The eighth stop
 // is the free first class.
 
@@ -82,13 +82,13 @@ export default function CageWeek() {
   };
 
   return (
-    <section ref={sectionRef} id="top" className="cage-section" aria-label="This week at the gym">
+    <section ref={sectionRef} id="week" className="cage-section" aria-label="This week at the gym">
       <div className="cage-stage">
-        <PhotoScene handle={sceneRef} dir="gym" count={PHOTOS} path={camera} phone="(max-width: 699px)" atPhone={[0.5, 0.3]} className="cage-photo" />
+        <PhotoScene lazy handle={sceneRef} dir="gym" count={PHOTOS} path={camera} phone="(max-width: 699px)" atPhone={[0.5, 0.3]} className="cage-photo" />
         <div className="wrap cage-layout">
-          <h1 className="font-display font-black uppercase leading-[0.88] text-[clamp(2.9rem,7.4vw,7.2rem)]">
-            <span className="block">Open seven days.</span> <span className="block">First class free.</span>
-          </h1>
+          <h2 className="font-display font-black uppercase leading-[0.88] text-[clamp(2.9rem,7.4vw,7.2rem)]">
+            <span className="block">Your week</span> <span className="block">on the mats</span>
+          </h2>
 
           <div>
             <ol className="cage-panels">
@@ -96,15 +96,15 @@ export default function CageWeek() {
                 <li key={side} data-front={front === side || undefined} className={side === TRIAL ? 'cage-banner cage-banner-trial' : 'cage-banner'}>
                   {side === TRIAL ? (
                     <>
-                      <h2>Your first class</h2>
+                      <h3>Your first class</h3>
                       <p>Any Fundamentals class, on us. Shorts and a t-shirt. Nobody spars on day one.</p>
                     </>
                   ) : (
                     <>
-                      <h2>
+                      <h3>
                         {DAYS[side]}
                         {today === side && <span> (today)</span>}
-                      </h2>
+                      </h3>
                       <ul>
                         {schedule
                           .filter((s) => s.day === DAYS[side])
