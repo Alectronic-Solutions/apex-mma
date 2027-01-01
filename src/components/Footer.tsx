@@ -115,6 +115,9 @@ export default function Footer() {
             <a href={asset('/terms/')} className="text-xs text-muted hover:text-white transition-colors duration-200 py-1">
               Terms of Use
             </a>
+            <a href={asset('/accessibility/')} className="text-xs text-muted hover:text-white transition-colors duration-200 py-1">
+              Accessibility
+            </a>
             <BackToTopButton />
           </div>
         </div>

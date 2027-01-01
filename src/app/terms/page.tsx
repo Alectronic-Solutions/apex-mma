@@ -8,12 +8,14 @@ export const metadata: Metadata = {
     canonical: '/terms/',
   },
   openGraph: {
+    images: ['/og.jpg'],
     title: 'Terms of Use | Apex MMA',
     description: 'Terms of Use for Apex MMA, located in Riverside, CA.',
     type: 'website',
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
+    images: ['/og.jpg'],
     title: 'Terms of Use | Apex MMA',
     description: 'Terms of Use for Apex MMA, located in Riverside, CA.',
   },

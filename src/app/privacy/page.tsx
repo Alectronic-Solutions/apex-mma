@@ -8,12 +8,14 @@ export const metadata: Metadata = {
     canonical: '/privacy/',
   },
   openGraph: {
+    images: ['/og.jpg'],
     title: 'Privacy Policy | Apex MMA',
     description: 'Privacy Policy for Apex MMA, located in Riverside, CA.',
     type: 'website',
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
+    images: ['/og.jpg'],
     title: 'Privacy Policy | Apex MMA',
     description: 'Privacy Policy for Apex MMA, located in Riverside, CA.',
   },

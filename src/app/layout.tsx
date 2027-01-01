@@ -54,6 +54,7 @@ export const metadata: Metadata = {
   // Fictional business: keep it out of search (see DemoNotice).
   robots: { index: false, follow: false },
   openGraph: {
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Two fighters sparring at Apex MMA, with the words Open seven days, first class free" }],
     title,
     description: "Professional martial arts training in Riverside, CA.",
     url: SITE_URL,
@@ -62,6 +63,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
+    images: ["/og.jpg"],
     card: "summary_large_image",
     title,
     description: "Professional martial arts training in Riverside, CA.",
