@@ -29,3 +29,5 @@
 @media (min-width:768px){.launcher{right:1.5rem;bottom:calc(1.5rem + var(--chat-lift-tablet,0px))}.panel{inset:auto 1.5rem 1.5rem auto;width:24rem;height:min(38rem,calc(100dvh - 7rem));border:1px solid var(--chat-line);border-radius:var(--chat-radius);box-shadow:0 20px 60px rgb(0 0 0/.35)}}
 @media (min-width:1024px){.launcher{bottom:1.5rem}}
 @media print{.launcher,.panel{display:none}}
+/* The phone menu has its own call button where the chat circle would sit. */
+@media (max-width:1023px){body[style*="overflow: hidden"] .launcher{visibility:hidden}}
