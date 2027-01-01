@@ -40,7 +40,7 @@ const sections: LegalSection[] = [
   },
   {
     title: "Tell us",
-    content: ["If something on this site gets in your way, email info@apexmma.example or call (951) 555-0147. Tell us the page and what you were trying to do, and we will give you the same information another way while we fix it."],
+    content: ["If something on this site gets in your way, email info@apexmma.example or call (209) 555-0147. Tell us the page and what you were trying to do, and we will give you the same information another way while we fix it."],
   },
 ];
 

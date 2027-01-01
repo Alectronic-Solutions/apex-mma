@@ -23,9 +23,9 @@ export default function Programs({ programs, coaches }: { programs: Program[]; c
           <li
             key={p.id}
             id={`program-${p.id}`}
-            className={`${css.row} grid gap-x-10 gap-y-5 border-b border-border py-7 md:grid-cols-[15rem_1fr_16rem] md:items-center lg:grid-cols-[20rem_1fr_17rem]`}
+            className={`${css.row} grid gap-x-10 gap-y-5 border-b border-border py-7 md:grid-cols-[17rem_1fr] md:items-center lg:grid-cols-[20rem_1fr_17rem]`}
           >
-            <div className="relative aspect-3/2 overflow-hidden">
+            <div className="relative aspect-3/2 overflow-hidden md:max-lg:row-span-2 md:max-lg:aspect-4/5 md:max-lg:self-stretch">
               <div className={css.pan}>
               <Image
                 src={asset(`/images/program-${p.id}.webp`)}
@@ -36,11 +36,11 @@ export default function Programs({ programs, coaches }: { programs: Program[]; c
               />
               </div>
             </div>
-            <div>
+            <div className="md:max-lg:self-end">
               <h3 className="font-display text-4xl font-black uppercase leading-none lg:text-5xl">{p.name}</h3>
               <p className="mt-3 max-w-[56ch] text-lg leading-relaxed text-soft">{p.summary}</p>
             </div>
-            <div className="text-[15px] leading-relaxed text-muted">
+            <div className="md:max-lg:self-start text-[15px] leading-relaxed text-muted">
               <p>Coach: <span className="text-white">{coachName[p.coachId]}</span></p>
               {p.details.map((d) => (
                 <p key={d}>{d}</p>

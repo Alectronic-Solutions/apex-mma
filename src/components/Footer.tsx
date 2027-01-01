@@ -20,7 +20,7 @@ export default function Footer() {
               <ApexLogo size={36} />
             </a>
             <p className="font-sans text-sm text-muted mt-5 leading-relaxed max-w-xs">
-              Brazilian Jiu-Jitsu, Muay Thai, Wrestling and MMA Striking in Riverside, California. Structured
+              Brazilian Jiu-Jitsu, Muay Thai, Wrestling and MMA Striking in Redfield, California. Structured
               curriculum for all levels.
             </p>
           </div>
@@ -64,7 +64,7 @@ export default function Footer() {
             <address className="not-italic text-sm text-muted leading-relaxed">
               47 Industrial Avenue, Unit 4
               <br />
-              Riverside, CA 92501
+              Redfield, CA
             </address>
             <ul className="mt-3">
               <li>

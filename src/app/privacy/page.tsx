@@ -3,21 +3,21 @@ import LegalPage, { type LegalSection } from '@/components/LegalPage';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | Apex MMA',
-  description: 'Privacy Policy for Apex MMA, located in Riverside, CA.',
+  description: 'Privacy Policy for Apex MMA, located in Redfield, CA.',
   alternates: {
     canonical: '/privacy/',
   },
   openGraph: {
     images: ['/og.jpg'],
     title: 'Privacy Policy | Apex MMA',
-    description: 'Privacy Policy for Apex MMA, located in Riverside, CA.',
+    description: 'Privacy Policy for Apex MMA, located in Redfield, CA.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     images: ['/og.jpg'],
     title: 'Privacy Policy | Apex MMA',
-    description: 'Privacy Policy for Apex MMA, located in Riverside, CA.',
+    description: 'Privacy Policy for Apex MMA, located in Redfield, CA.',
   },
 };
 
@@ -57,7 +57,7 @@ const sections: LegalSection[] = [
   },
   {
     title: 'See it or delete it',
-    content: ['Email info@apexmma.example or call (951) 555-0147. We answer within 30 days.'],
+    content: ['Email info@apexmma.example or call (209) 555-0147. We answer within 30 days.'],
   },
 ];
 

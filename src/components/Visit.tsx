@@ -2,7 +2,7 @@ import type { GymFeature, GymLocation } from '@/data/gym';
 import { PHONE_HREF } from '@/lib/site';
 
 export default function Visit({ location, features }: { location: GymLocation; features: GymFeature[] }) {
-  const address = `${location.street}, ${location.city}, ${location.state} ${location.postalCode}`;
+  const address = `${location.street}, ${location.city}, ${location.state}`;
   return (
     <div className="border-t border-border bg-surface py-20 md:py-28">
       <div className="wrap grid gap-14 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
@@ -11,7 +11,7 @@ export default function Visit({ location, features }: { location: GymLocation; f
           <address className="mt-6 text-xl not-italic leading-relaxed">
             {location.street}
             <br />
-            {location.city}, {location.state} {location.postalCode}
+            {location.city}, {location.state}
           </address>
           <p className="mt-4 text-lg">
             <a href={PHONE_HREF} className="underline underline-offset-4">{location.phone}</a>

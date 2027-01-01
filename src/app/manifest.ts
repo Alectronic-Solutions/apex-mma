@@ -5,10 +5,10 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Apex MMA, Riverside, CA",
+    name: "Apex MMA, Redfield, CA",
     short_name: "Apex MMA",
     description:
-      "BJJ, Muay Thai, Wrestling, and MMA Striking in Riverside, CA.",
+      "BJJ, Muay Thai, Wrestling, and MMA Striking in Redfield, CA.",
     start_url: `${BASE_PATH}/`,
     display: "standalone",
     background_color: "#09090B",

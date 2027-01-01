@@ -212,7 +212,7 @@ export default function FreeTrialModal({ onClose, initialDiscipline }: FreeTrial
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     className="w-full bg-[#09090B] border border-[#27272A] px-4 py-3 text-base text-[#FAFAFA] focus-visible:border-[#EF4444] focus-visible:outline-2 focus-visible:outline-[#EF4444] focus-visible:outline-offset-1 transition-colors"
-                    placeholder="(951) 555-0123"
+                    placeholder="(209) 555-0123"
                   />
                 </div>
               </div>

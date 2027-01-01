@@ -3,21 +3,21 @@ import LegalPage, { type LegalSection } from '@/components/LegalPage';
 
 export const metadata: Metadata = {
   title: 'Terms of Use | Apex MMA',
-  description: 'Terms of Use for Apex MMA, located in Riverside, CA.',
+  description: 'Terms of Use for Apex MMA, located in Redfield, CA.',
   alternates: {
     canonical: '/terms/',
   },
   openGraph: {
     images: ['/og.jpg'],
     title: 'Terms of Use | Apex MMA',
-    description: 'Terms of Use for Apex MMA, located in Riverside, CA.',
+    description: 'Terms of Use for Apex MMA, located in Redfield, CA.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     images: ['/og.jpg'],
     title: 'Terms of Use | Apex MMA',
-    description: 'Terms of Use for Apex MMA, located in Riverside, CA.',
+    description: 'Terms of Use for Apex MMA, located in Redfield, CA.',
   },
 };
 
@@ -25,7 +25,7 @@ const sections: LegalSection[] = [
   {
     title: 'Acceptance of Terms',
     content: [
-      'These Terms of Use govern your access to the apexmma.example website and your participation in classes, programs, and events offered by Apex MMA at 47 Industrial Avenue, Unit 4, Riverside, CA 92501.',
+      'These Terms of Use govern your access to the apexmma.example website and your participation in classes, programs, and events offered by Apex MMA at 47 Industrial Avenue, Unit 4, Redfield, CA.',
       'By using this website, booking a free trial, or enrolling as a member, you agree to these terms in full. If you do not agree, please do not use our site or services.',
     ],
   },
@@ -107,7 +107,7 @@ const sections: LegalSection[] = [
   {
     title: 'Governing Law',
     content: [
-      'These Terms of Use are governed by the laws of the State of California. Any disputes arising under or related to these terms will be subject to the exclusive jurisdiction of the courts located in Riverside County, California.',
+      'These Terms of Use are governed by the laws of the State of California. Any disputes arising under or related to these terms will be subject to the exclusive jurisdiction of the courts located in Redfield County, California.',
     ],
   },
   {
@@ -123,8 +123,8 @@ const sections: LegalSection[] = [
     ],
     list: [
       'Email: info@apexmma.example',
-      'Phone: (951) 555-0147',
-      'Address: 47 Industrial Avenue, Unit 4, Riverside, CA 92501',
+      'Phone: (209) 555-0147',
+      'Address: 47 Industrial Avenue, Unit 4, Redfield, CA',
     ],
   },
 ];

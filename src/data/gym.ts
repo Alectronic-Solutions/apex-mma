@@ -86,12 +86,9 @@ export interface GymLocation {
   street: string;
   city: string;
   state: string;
-  postalCode: string;
   country: string;
   phone: string;
   email: string;
-  lat: number;
-  lng: number;
   parkingSpaces: number;
   hours: OpeningHours[];
 }
@@ -348,14 +345,11 @@ export const onboardingSteps: OnboardingStep[] = [
 
 export const location: GymLocation = {
   street: '47 Industrial Avenue, Unit 4',
-  city: 'Riverside',
+  city: 'Redfield',
   state: 'CA',
-  postalCode: '92501',
   country: 'US',
-  phone: '(951) 555-0147',
+  phone: '(209) 555-0147',
   email: 'info@apexmma.example',
-  lat: 33.9806,
-  lng: -117.3755,
   parkingSpaces: 20,
   hours: [
     { days: 'Monday to Friday', hours: '6 am to 9 pm' },
