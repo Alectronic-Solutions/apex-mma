@@ -5,6 +5,7 @@ import { DemoChat } from "@/components/DemoChat";
 import { BASE_PATH } from "@/lib/seo";
 import DemoNotice from "./DemoNotice";
 import "./globals.css";
+import "./reveal.css";
 import SampleBar, { SAMPLE_BAR_JS } from '@/components/SampleBar';
 
 const geistSans = Geist({
