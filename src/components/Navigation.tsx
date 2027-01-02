@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import ApexLogo from './ApexLogo';
 import TrialTrigger from './TrialTrigger';
+import { useInertBehind } from './useInertBehind';
 import { programs } from '@/data/gym';
 import { homeHref, navLinks, PHONE_DISPLAY, PHONE_HREF, scrollToElement } from '@/lib/site';
 
@@ -67,6 +68,7 @@ export default function Navigation({ onHome = true }: NavigationProps) {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const dropdownButtonRef = useRef<HTMLButtonElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const menuPanelRef = useRef<HTMLDivElement>(null);
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Solid bar once the page leaves the top of the hero.
@@ -86,7 +88,9 @@ export default function Navigation({ onHome = true }: NavigationProps) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
+          // Leaving a section with nothing after it (the top of the page) clears the mark.
           if (entry.isIntersecting) setActiveId(entry.target.id);
+          else setActiveId((current) => (current === entry.target.id ? null : current));
         });
       },
       { rootMargin: '-45% 0px -50% 0px' }
@@ -120,6 +124,8 @@ export default function Navigation({ onHome = true }: NavigationProps) {
     setMobileProgramsOpen(false);
     if (restoreFocus) menuButtonRef.current?.focus();
   }, []);
+
+  useInertBehind(menuOpen, () => [menuButtonRef.current?.closest('header'), menuPanelRef.current]);
 
   // Mobile menu: lock page scroll, close on Escape or when resized up to desktop.
   useEffect(() => {
@@ -169,19 +175,20 @@ export default function Navigation({ onHome = true }: NavigationProps) {
   const solid = !onHome || scrolled || menuOpen;
 
   const desktopLinkClass = (id: string) =>
-    `relative font-mono text-xs uppercase tracking-widest transition-colors py-2 ${
-      activeId === id ? 'text-white' : 'text-muted hover:text-white'
+    `relative text-sm transition-colors py-2 ${
+      activeId === id || !solid ? 'text-white' : 'text-muted hover:text-white'
     }`;
 
   return (
     <>
+      <div className="sticky top-0 z-50 h-0">
       <header
-        className={`fixed top-0 inset-x-0 z-50 h-16 transition-colors duration-300 ${
+        className={`absolute top-0 inset-x-0 h-16 transition-colors duration-300 ${
           solid ? 'bg-background/95 backdrop-blur-md border-b border-border' : 'bg-transparent border-b border-transparent'
         }`}
       >
         <div className="max-w-screen-2xl mx-auto h-full px-4 sm:px-6 lg:px-12 grid grid-cols-[1fr_auto_1fr] items-center">
-          {/* Left — call (mobile) / logo (desktop) */}
+          {/* Left: call (mobile) / logo (desktop) */}
           <div className="flex items-center justify-start">
             <a
               href={PHONE_HREF}
@@ -190,17 +197,17 @@ export default function Navigation({ onHome = true }: NavigationProps) {
             >
               <PhoneIcon />
             </a>
-            <SectionLink id="top" onHome={onHome} aria-label="Apex MMA — home" className="hidden lg:inline-flex">
+            <SectionLink id="top" onHome={onHome} aria-label="Apex MMA home" className="hidden lg:inline-flex">
               <ApexLogo size={30} />
             </SectionLink>
           </div>
 
-          {/* Center — logo (mobile) / nav (desktop) */}
+          {/* Center: logo (mobile) / nav (desktop) */}
           <div className="flex items-center justify-center">
             <SectionLink
               id="top"
               onHome={onHome}
-              aria-label="Apex MMA — home"
+              aria-label="Apex MMA home"
               className="lg:hidden inline-flex"
               onClick={(e) => goFromMenu(e, 'top')}
             >
@@ -241,7 +248,7 @@ export default function Navigation({ onHome = true }: NavigationProps) {
                               <span className="block font-display font-black uppercase text-lg text-white leading-tight group-hover:text-accent transition-colors">
                                 {p.name}
                               </span>
-                              <span className="block font-mono text-[11px] text-muted uppercase tracking-widest mt-1">
+                              <span className="block text-sm text-muted mt-1">
                                 {p.tagline}
                               </span>
                             </SectionLink>
@@ -252,10 +259,9 @@ export default function Navigation({ onHome = true }: NavigationProps) {
                         id="beginners"
                         onHome={onHome}
                         onClick={() => setProgramsOpen(false)}
-                        className="flex items-center justify-between gap-4 border-t border-border px-5 py-4 font-mono text-xs uppercase tracking-widest text-muted hover:text-white transition-colors"
+                        className="flex items-center justify-between gap-4 border-t border-border px-5 py-4 text-xs text-muted hover:text-white transition-colors"
                       >
                         <span>New here? What to expect on day one</span>
-                        <span aria-hidden="true">→</span>
                       </SectionLink>
                     </div>
                   </div>
@@ -282,15 +288,20 @@ export default function Navigation({ onHome = true }: NavigationProps) {
             </nav>
           </div>
 
-          {/* Right — menu toggle (mobile) / CTA (desktop) */}
+          {/* Right: menu toggle (mobile) / CTA (desktop) */}
           <div className="flex items-center justify-end">
             <div className="hidden lg:block">
-              <TrialTrigger variant="nav" label="Claim Free Trial" />
+              <TrialTrigger variant="nav" label="Claim my free class" />
             </div>
             <button
               ref={menuButtonRef}
               type="button"
-              onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
+              onClick={(e) => {
+                // The bars above the header may still be showing, so the menu starts at the header's real bottom edge.
+                document.documentElement.style.setProperty('--menu-top', `${e.currentTarget.closest('header')?.getBoundingClientRect().bottom ?? 0}px`);
+                if (menuOpen) closeMenu();
+                else setMenuOpen(true);
+              }}
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
@@ -311,10 +322,11 @@ export default function Navigation({ onHome = true }: NavigationProps) {
           </div>
         </div>
       </header>
+      </div>
 
-      {/* Mobile dropdown — sibling of <header> because its backdrop-filter would trap fixed children. */}
+      {/* Mobile dropdown: sibling of <header> because its backdrop-filter would trap fixed children. */}
       {menuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-16 bottom-0 z-40">
+        <div ref={menuPanelRef} className="lg:hidden fixed inset-x-0 top-[var(--menu-top,4rem)] bottom-0 z-40">
           <button
             type="button"
             aria-label="Close menu"
@@ -347,7 +359,7 @@ export default function Navigation({ onHome = true }: NavigationProps) {
                           id={`program-${p.id}`}
                           onHome={onHome}
                           onClick={(e) => goFromMenu(e, `program-${p.id}`)}
-                          className="block px-3 py-4 font-mono text-xs uppercase tracking-widest text-muted hover:text-white"
+                          className="block px-3 py-4 text-xs text-muted hover:text-white"
                         >
                           {p.discipline}
                         </SectionLink>
@@ -358,9 +370,9 @@ export default function Navigation({ onHome = true }: NavigationProps) {
                         id="beginners"
                         onHome={onHome}
                         onClick={(e) => goFromMenu(e, 'beginners')}
-                        className="block px-3 py-4 font-mono text-xs uppercase tracking-widest text-muted hover:text-white"
+                        className="block px-3 py-4 text-xs text-muted hover:text-white"
                       >
-                        New here? What to expect →
+                        New here? What to expect
                       </SectionLink>
                     </li>
                   </ul>
@@ -383,16 +395,16 @@ export default function Navigation({ onHome = true }: NavigationProps) {
             </ul>
 
             <div className="px-6 pt-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] flex flex-col gap-3">
-              <TrialTrigger variant="hero" label="Claim Free Trial" fullWidth />
+              <TrialTrigger variant="hero" label="Claim my free class" fullWidth />
               <a
                 href={PHONE_HREF}
-                className="w-full inline-flex items-center justify-center gap-2 border border-border-strong py-3.5 font-mono text-sm uppercase tracking-widest text-white hover:border-white transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 border border-border-strong py-3.5 text-sm text-white hover:border-white transition-colors"
               >
                 <PhoneIcon />
                 {PHONE_DISPLAY}
               </a>
-              <p className="font-mono text-[11px] text-muted text-center uppercase tracking-widest mt-2">
-                Open 7 days · Mon–Fri 06:00–21:00
+              <p className="text-sm text-muted text-center mt-2">
+                Open seven days. Monday to Friday, 6 am to 9 pm.
               </p>
             </div>
           </nav>

@@ -1,19 +1,21 @@
 # Apex MMA
 
-> Martial arts gym in Riverside, CA, offering Brazilian Jiu-Jitsu, Muay Thai, Wrestling, and MMA Striking. Structured curriculum for beginners through competitors. Free trial class, no credit card required.
+> Fictional business. This is a concept website by Alectronic Solutions.
+
+> Martial arts gym in Redfield, CA, offering Brazilian Jiu-Jitsu, Muay Thai, Wrestling, and MMA Striking. Structured curriculum for beginners through competitors. Free trial class, no credit card required.
 
 ## Location & Contact
-- Address: 47 Industrial Avenue, Unit 4, Riverside, CA 92501, US
-- Phone: +1 (951) 555-0147
+- Address: 47 Industrial Avenue, Unit 4, Redfield, CA, US
+- Phone: +1 (209) 555-0147
 - Email: info@apexmma.com
-- Hours: Monday–Friday 06:00–21:00, Saturday 09:00–15:30, Sunday 10:00–15:30
+- Hours: Monday to Friday 06:00 to 21:00, Saturday 09:00 to 15:30, Sunday 10:00 to 15:30
 - Parking: 20 dedicated spaces on-site
 
 ## Disciplines Taught
-- Brazilian Jiu-Jitsu (BJJ) — head coach Rafael Monteiro, 3rd Degree Black Belt under Carlson Gracie Sr. lineage, IBJJF World Champion 2017
-- Muay Thai — head coach Kanya Srisawat, WMC World Champion 2016, former Lumpinee Stadium fighter
-- Wrestling — coach Marcus Webb, 3x Ohio State Champion, NCAA Division I All-American
-- MMA Striking — coach Daria Volkov, former Bellator 125 lb contender
+- Brazilian Jiu-Jitsu (BJJ): head coach Rafael Monteiro, third-degree black belt
+- Muay Thai: head coach Kanya Srisawat
+- Wrestling: coach Marcus Webb
+- MMA Striking: coach Daria Volkov
 
 ## Membership
 - Free Trial: $0, one Fundamentals class, no credit card required
@@ -21,10 +23,10 @@
 - Full Access: $199/month, all 4 disciplines unlimited, priority booking, sparring included
 
 ## What to Expect (New Students)
-1. Show Up — wear shorts and a t-shirt, no gear required, arrive 10 minutes early
-2. Coach Orientation — 10-minute one-on-one walkthrough of structure and mat etiquette
-3. Drill, Not Spar — Fundamentals classes are technique-only at controlled pace; no live sparring until cleared by a coach
-4. Ask Anything — coach stays 15 minutes after class for questions
+1. Show Up: wear shorts and a t-shirt, no gear required, arrive 10 minutes early
+2. Coach Orientation: 10-minute one-on-one walkthrough of structure and mat etiquette
+3. Drill, Not Spar: Fundamentals classes are technique-only at controlled pace; no live sparring until cleared by a coach
+4. Ask Anything: coach stays 15 minutes after class for questions
 
 ## Frequently Asked Questions
 - No gear is required for a first class; loaner gloves are provided for striking classes.

@@ -1,0 +1,22 @@
+/* Five rounds along the top, one block each.
+   Made by demo-site-tools/scroll.py: edit that and rerun. The bar is the browser's own, so dragging and keys still work. */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  :is(html, body)::-webkit-scrollbar { width: 12px; height: 12px; }
+  :is(html, body)::-webkit-scrollbar-track { background: #09090b; }
+  :is(html, body)::-webkit-scrollbar-thumb { min-height: 72px; border: 3px solid #0000; border-radius: 0; background: #d4d4d8; background-clip: padding-box; }
+  :is(html, body)::-webkit-scrollbar-thumb:is(:hover, :active) { border-width: 2px; background: #fafafa; background-clip: padding-box; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: #0000; }
+  ::-webkit-scrollbar-thumb { border: 3px solid #0000; border-radius: 99px; background: #71717a padding-box; }
+  /* Firefox has its own two settings. In Chrome they would win over the rules above. */
+  @supports not selector(::-webkit-scrollbar) {
+    html { scrollbar-color: #d4d4d8 #09090b; }
+    body * { scrollbar-color: #71717a #0000; scrollbar-width: thin; }
+  }
+}
+@keyframes read-line { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (animation-timeline: scroll(root)) {
+    header.absolute::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 3px; background: #fafafa; mask: linear-gradient(90deg, #000 calc(100% - 6px), #0000 0) 0 0 / 20% 100%; transform-origin: 0 50%; pointer-events: none; animation: read-line linear both; animation-timeline: scroll(root); }
+  }
+}

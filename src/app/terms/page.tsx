@@ -1,31 +1,31 @@
 import type { Metadata } from 'next';
-import Footer from '@/components/Footer';
-import Navigation from '@/components/Navigation';
-import { asset } from '@/lib/site';
+import LegalPage, { type LegalSection } from '@/components/LegalPage';
 
 export const metadata: Metadata = {
   title: 'Terms of Use | Apex MMA',
-  description: 'Terms of Use for Apex MMA, located in Riverside, CA.',
+  description: 'Terms of Use for Apex MMA, located in Redfield, CA.',
   alternates: {
     canonical: '/terms/',
   },
   openGraph: {
+    images: ['/og.jpg'],
     title: 'Terms of Use | Apex MMA',
-    description: 'Terms of Use for Apex MMA, located in Riverside, CA.',
+    description: 'Terms of Use for Apex MMA, located in Redfield, CA.',
     type: 'website',
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
+    images: ['/og.jpg'],
     title: 'Terms of Use | Apex MMA',
-    description: 'Terms of Use for Apex MMA, located in Riverside, CA.',
+    description: 'Terms of Use for Apex MMA, located in Redfield, CA.',
   },
 };
 
-const sections = [
+const sections: LegalSection[] = [
   {
     title: 'Acceptance of Terms',
     content: [
-      'These Terms of Use govern your access to the apexmma.com website and your participation in classes, programs, and events offered by Apex MMA at 47 Industrial Avenue, Unit 4, Riverside, CA 92501.',
+      'These Terms of Use govern your access to the apexmma.example website and your participation in classes, programs, and events offered by Apex MMA at 47 Industrial Avenue, Unit 4, Redfield, CA.',
       'By using this website, booking a free trial, or enrolling as a member, you agree to these terms in full. If you do not agree, please do not use our site or services.',
     ],
   },
@@ -35,7 +35,7 @@ const sections = [
       'Memberships at Apex MMA are offered on a month-to-month basis unless otherwise stated in a written agreement.',
     ],
     list: [
-      'Cancellations require 30 days written notice sent to info@apexmma.com or delivered in person at the front desk.',
+      'Cancellations require 30 days written notice sent to info@apexmma.example or delivered in person at the front desk.',
       'Membership fees are non-refundable for any month in which classes have already been attended.',
       'We reserve the right to suspend or terminate a membership for violation of our Code of Conduct (see below).',
       'Schedule changes, instructor substitutions, and class cancellations may occur without prior notice. We will make reasonable efforts to notify affected members.',
@@ -64,7 +64,7 @@ const sections = [
   {
     title: 'Code of Conduct',
     content: [
-      'All members, guests, and visitors are expected to conduct themselves with respect and integrity. The following rules apply at all times on our premises:',
+      'All members, guests, and visitors are expected to conduct themselves with respect and integrity. On our premises:',
     ],
     list: [
       'Treat all members, coaches, and staff with respect regardless of experience level, background, or identity.',
@@ -107,14 +107,13 @@ const sections = [
   {
     title: 'Governing Law',
     content: [
-      'These Terms of Use are governed by the laws of the State of California. Any disputes arising under or related to these terms will be subject to the exclusive jurisdiction of the courts located in Riverside County, California.',
+      'These Terms of Use are governed by the laws of the State of California. Any disputes arising under or related to these terms will be subject to the exclusive jurisdiction of the courts located in Redfield County, California.',
     ],
   },
   {
     title: 'Changes to These Terms',
     content: [
-      'We may update these Terms of Use from time to time. When we do, we will revise the effective date at the top of the page. Your continued use of our website or services after any update constitutes acceptance of the revised terms.',
-      'We encourage you to review this page periodically so you are aware of any changes.',
+      'We may update these Terms of Use from time to time. Your continued use of our website or services after any update constitutes acceptance of the revised terms.',
     ],
   },
   {
@@ -123,70 +122,19 @@ const sections = [
       'If you have questions about these Terms of Use, please contact us:',
     ],
     list: [
-      'Email: info@apexmma.com',
-      'Phone: (951) 555-0147',
-      'Address: 47 Industrial Avenue, Unit 4, Riverside, CA 92501',
+      'Email: info@apexmma.example',
+      'Phone: (209) 555-0147',
+      'Address: 47 Industrial Avenue, Unit 4, Redfield, CA',
     ],
   },
 ];
 
 export default function TermsPage() {
   return (
-    <>
-    <Navigation onHome={false} />
-    <main className="min-h-screen bg-background text-foreground pt-16">
-      <section className="pt-20 pb-16 md:pt-28 px-5 sm:px-8 border-b border-border">
-        <div className="max-w-3xl mx-auto flex flex-col items-center text-center">
-          <nav aria-label="Breadcrumb" className="font-mono text-[11px] text-muted uppercase tracking-[0.25em] mb-5">
-            <a href={asset('/')} className="hover:text-white transition-colors">Home</a>
-            <span className="mx-2" aria-hidden="true">/</span>
-            <span className="text-white">Legal</span>
-          </nav>
-          <h1
-            className="font-display font-black uppercase text-white leading-none"
-            style={{ fontSize: 'clamp(2.5rem, 7vw, 5rem)' }}
-          >
-            Terms of Use
-          </h1>
-          <div className="mt-6 w-8 h-px bg-border-strong" />
-          <p className="font-mono text-xs text-muted mt-6">Effective Date: January 1, 2025</p>
-        </div>
-      </section>
-
-      <section className="py-16 md:py-20 px-5 sm:px-8">
-        <div className="max-w-3xl mx-auto space-y-12">
-          {sections.map((section) => (
-            <div key={section.title} className="border-t border-border pt-10">
-              <h2 className="font-display font-black uppercase text-white text-2xl mb-4">
-                {section.title}
-              </h2>
-              <div className="space-y-4">
-                {section.content.map((para, i) => (
-                  <p key={i} className="text-muted leading-relaxed">
-                    {para}
-                  </p>
-                ))}
-                {section.list && (
-                  <ul className="space-y-2 pl-4">
-                    {section.list.map((item, i) => (
-                      <li key={i} className="text-muted leading-relaxed flex gap-3">
-                        <span className="mt-2.5 shrink-0 w-1.5 h-px bg-muted block" aria-hidden="true" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {section.footer && (
-                  <p className="text-muted leading-relaxed">{section.footer}</p>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-    </main>
-    <Footer />
-    </>
+    <LegalPage
+      title="Terms of use"
+      intro="The short version: respect your partners, tap early, sign the waiver, and give 30 days if you want to leave."
+      sections={sections}
+    />
   );
 }

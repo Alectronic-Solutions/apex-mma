@@ -1,8 +1,8 @@
 import { BASE_PATH } from './seo';
 
-export const PHONE_DISPLAY = '+1 (951) 555-0147';
-export const PHONE_HREF = 'tel:+19515550147';
-export const EMAIL = 'info@apexmma.com';
+export const PHONE_DISPLAY = '(209) 555-0147';
+export const PHONE_HREF = 'tel:+12095550147';
+export const EMAIL = 'info@apexmma.example';
 
 export interface NavLink {
   label: string;
