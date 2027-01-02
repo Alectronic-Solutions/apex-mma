@@ -11,7 +11,7 @@ const linkClass = 'text-sm text-muted hover:text-white transition-colors duratio
 export default function Footer() {
   return (
     // Extra bottom padding on mobile clears the sticky action bar.
-    <footer className="bg-surface border-t border-border pt-16 md:pt-20 pb-28 lg:pb-10 px-5 sm:px-8 lg:px-12">
+    <footer className="bg-surface border-t border-border pt-16 md:pt-20 pb-10 px-5 sm:px-8 lg:px-12">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] gap-12 sm:gap-10 mb-16 ">
           {/* Brand */}
@@ -118,6 +118,9 @@ export default function Footer() {
             <a href={asset('/accessibility/')} className="text-xs text-muted hover:text-white transition-colors duration-200 py-1">
               Accessibility
             </a>
+            <button type="button" data-ask className="text-xs text-muted hover:text-white transition-colors duration-200 py-1">
+              Ask a question
+            </button>
             <BackToTopButton />
           </div>
         </div>

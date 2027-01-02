@@ -19,7 +19,7 @@ export default function MobileCtaBar() {
     <div
       aria-hidden={!show}
       inert={!show}
-      className={`lg:hidden fixed inset-x-0 bottom-0 z-30 bg-background/95 backdrop-blur-md border-t border-border px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] transition-transform duration-300 ${
+      role="region" aria-label="Quick contact" data-action-bar className={`lg:hidden fixed inset-x-0 bottom-0 z-30 bg-background/95 backdrop-blur-md border-t border-border px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] transition-transform duration-300 ${
         show ? 'translate-y-0' : 'translate-y-full'
       }`}
     >

@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import type { Discipline } from '@/data/gym';
 
@@ -32,17 +32,12 @@ export default function TrialTrigger({
   className = '',
 }: TrialTriggerProps) {
   const [open, setOpen] = useState(false);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-
-  const handleClose = () => {
-    setOpen(false);
-    triggerRef.current?.focus();
-  };
+  // The window itself gives the focus back to this button when it closes.
+  const handleClose = () => setOpen(false);
 
   return (
     <>
       <button
-        ref={triggerRef}
         type="button"
         onClick={() => setOpen(true)}
         className={`${variantClasses[variant]} ${fullWidth ? 'w-full' : ''} inline-flex items-center justify-center text-center transition-colors cursor-pointer ${className}`}

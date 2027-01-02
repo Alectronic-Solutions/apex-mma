@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import ApexLogo from './ApexLogo';
 import TrialTrigger from './TrialTrigger';
+import { useInertBehind } from './useInertBehind';
 import { programs } from '@/data/gym';
 import { homeHref, navLinks, PHONE_DISPLAY, PHONE_HREF, scrollToElement } from '@/lib/site';
 
@@ -67,6 +68,7 @@ export default function Navigation({ onHome = true }: NavigationProps) {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const dropdownButtonRef = useRef<HTMLButtonElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const menuPanelRef = useRef<HTMLDivElement>(null);
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Solid bar once the page leaves the top of the hero.
@@ -86,7 +88,9 @@ export default function Navigation({ onHome = true }: NavigationProps) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
+          // Leaving a section with nothing after it (the top of the page) clears the mark.
           if (entry.isIntersecting) setActiveId(entry.target.id);
+          else setActiveId((current) => (current === entry.target.id ? null : current));
         });
       },
       { rootMargin: '-45% 0px -50% 0px' }
@@ -120,6 +124,8 @@ export default function Navigation({ onHome = true }: NavigationProps) {
     setMobileProgramsOpen(false);
     if (restoreFocus) menuButtonRef.current?.focus();
   }, []);
+
+  useInertBehind(menuOpen, () => [menuButtonRef.current?.closest('header'), menuPanelRef.current]);
 
   // Mobile menu: lock page scroll, close on Escape or when resized up to desktop.
   useEffect(() => {
@@ -170,7 +176,7 @@ export default function Navigation({ onHome = true }: NavigationProps) {
 
   const desktopLinkClass = (id: string) =>
     `relative text-sm transition-colors py-2 ${
-      activeId === id ? 'text-white' : 'text-muted hover:text-white'
+      activeId === id || !solid ? 'text-white' : 'text-muted hover:text-white'
     }`;
 
   return (
@@ -320,7 +326,7 @@ export default function Navigation({ onHome = true }: NavigationProps) {
 
       {/* Mobile dropdown: sibling of <header> because its backdrop-filter would trap fixed children. */}
       {menuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[var(--menu-top,4rem)] bottom-0 z-40">
+        <div ref={menuPanelRef} className="lg:hidden fixed inset-x-0 top-[var(--menu-top,4rem)] bottom-0 z-40">
           <button
             type="button"
             aria-label="Close menu"
